@@ -1,0 +1,3412 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CorePulse Studio — The Pulse of Your Product</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=Barlow+Condensed:wght@600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* ═══════════════════════════════════════════
+   COREPULSE STUDIO — Brand Color System
+   Deep charcoal base, warm orange-red pulse,
+   gold highlight, cream text
+═══════════════════════════════════════════ */
+      :root {
+        --bg: #0f0c0a;
+        --bg2: #151210;
+        --surface: #1c1815;
+        --surface2: #232018;
+        --border: rgba(255, 92, 43, 0.12);
+        --border2: rgba(255, 92, 43, 0.28);
+
+        --pulse: #ff5c2b;
+        --fire: #ff8c42;
+        --gold: #ffc94a;
+        --cream: #f5f0eb;
+        --warm: #c8bfb5;
+        --muted: #7a6f65;
+        --faint: #3d3830;
+
+        --glow-p: rgba(255, 92, 43, 0.18);
+        --glow-g: rgba(255, 201, 74, 0.12);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background: var(--bg);
+        color: var(--cream);
+        font-family: "Barlow", sans-serif;
+        font-size: 16px;
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+
+      /* Grain */
+      body::after {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+        pointer-events: none;
+        z-index: 999;
+        opacity: 0.45;
+      }
+
+      /* Diagonal line pattern bg */
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background-image: repeating-linear-gradient(
+          -45deg,
+          transparent,
+          transparent 40px,
+          rgba(255, 92, 43, 0.018) 40px,
+          rgba(255, 92, 43, 0.018) 41px
+        );
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      /* Blobs */
+      .blob {
+        position: fixed;
+        border-radius: 50%;
+        filter: blur(120px);
+        pointer-events: none;
+        z-index: 0;
+      }
+      .b1 {
+        width: 650px;
+        height: 650px;
+        background: rgba(255, 92, 43, 0.12);
+        top: -200px;
+        right: -200px;
+        animation: bd 16s ease-in-out infinite alternate;
+      }
+      .b2 {
+        width: 500px;
+        height: 500px;
+        background: rgba(255, 201, 74, 0.07);
+        bottom: -150px;
+        left: -150px;
+        animation: bd 12s ease-in-out infinite alternate-reverse;
+      }
+      .b3 {
+        width: 300px;
+        height: 300px;
+        background: rgba(255, 140, 66, 0.08);
+        top: 50%;
+        left: 30%;
+        animation: bd 20s ease-in-out infinite alternate;
+      }
+      @keyframes bd {
+        from {
+          transform: translate(0, 0) scale(1);
+        }
+        to {
+          transform: translate(35px, 25px) scale(1.1);
+        }
+      }
+
+      /* ══ LOGO MARK (reusable inline SVG component) ══ */
+      .cp-mark {
+        display: flex;
+        align-items: center;
+        gap: 0;
+        flex-shrink: 0;
+      }
+
+      /* ══ NAV ══ */
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 200;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 68px;
+        height: 74px;
+        backdrop-filter: blur(22px) saturate(1.4);
+        background: rgba(15, 12, 10, 0.75);
+        border-bottom: 1px solid var(--border);
+        animation: fadeD 0.7s ease both;
+      }
+      @keyframes fadeD {
+        from {
+          opacity: 0;
+          transform: translateY(-16px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        text-decoration: none;
+      }
+      .logo-icon {
+        width: 40px;
+        height: 46px;
+        flex-shrink: 0;
+      }
+      .logo-wm {
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 800;
+        font-size: 22px;
+        letter-spacing: 0.5px;
+        color: var(--cream);
+        line-height: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+      }
+      .logo-wm .top {
+        font-size: 22px;
+        letter-spacing: -0.3px;
+      }
+      .logo-wm .bot {
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 4px;
+        background: linear-gradient(90deg, var(--pulse), var(--gold));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-top: -2px;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 36px;
+        list-style: none;
+      }
+      .nav-links a {
+        color: var(--muted);
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 500;
+        transition: color 0.2s;
+        letter-spacing: 0.3px;
+      }
+      .nav-links a:hover {
+        color: var(--cream);
+      }
+
+      .nav-right {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .nav-login {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--muted);
+        background: none;
+        border: none;
+        cursor: pointer;
+        transition: color 0.2s;
+        letter-spacing: 0.3px;
+      }
+      .nav-login:hover {
+        color: var(--cream);
+      }
+      .nav-cta {
+        background: linear-gradient(135deg, var(--pulse), var(--fire));
+        color: #0f0c0a;
+        border: none;
+        padding: 11px 26px;
+        border-radius: 10px;
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 800;
+        font-size: 14px;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: all 0.25s;
+      }
+      .nav-cta:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 32px rgba(255, 92, 43, 0.45);
+      }
+
+      /* ══ HERO ══ */
+      .hero {
+        position: relative;
+        z-index: 2;
+        min-height: 100vh;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        gap: 80px;
+        padding: 120px 68px 80px;
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+
+      .hero-left {
+      }
+
+      .hero-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        background: rgba(255, 92, 43, 0.08);
+        border: 1px solid rgba(255, 92, 43, 0.25);
+        border-radius: 6px;
+        padding: 8px 18px;
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--pulse);
+        letter-spacing: 2.5px;
+        text-transform: uppercase;
+        margin-bottom: 32px;
+        animation: up 0.8s 0.1s ease both;
+      }
+      .hero-tag-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--pulse);
+        box-shadow: 0 0 10px var(--pulse);
+        animation: pulse 1.8s infinite;
+      }
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 0.4;
+          transform: scale(0.7);
+        }
+      }
+
+      .hero-h1 {
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: clamp(56px, 6.5vw, 88px);
+        font-weight: 900;
+        line-height: 0.92;
+        letter-spacing: -1px;
+        text-transform: uppercase;
+        margin-bottom: 28px;
+        animation: up 0.8s 0.25s ease both;
+      }
+      .hero-h1 .accent {
+        display: block;
+        background: linear-gradient(
+          110deg,
+          var(--pulse) 0%,
+          var(--fire) 50%,
+          var(--gold) 100%
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      .hero-h1 .plain {
+        display: block;
+        color: var(--cream);
+      }
+
+      .hero-p {
+        font-size: 18px;
+        color: var(--warm);
+        font-weight: 300;
+        line-height: 1.8;
+        max-width: 480px;
+        margin-bottom: 44px;
+        animation: up 0.8s 0.4s ease both;
+      }
+
+      .hero-btns {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+        animation: up 0.8s 0.55s ease both;
+      }
+
+      .btn-prime {
+        background: linear-gradient(135deg, var(--pulse), var(--fire));
+        color: #0f0c0a;
+        border: none;
+        padding: 16px 36px;
+        border-radius: 10px;
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 800;
+        font-size: 16px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: all 0.25s;
+      }
+      .btn-prime:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 14px 40px rgba(255, 92, 43, 0.45);
+      }
+
+      .btn-ghost {
+        background: transparent;
+        border: 1px solid var(--border2);
+        color: var(--cream);
+        padding: 16px 36px;
+        border-radius: 10px;
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 700;
+        font-size: 16px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: all 0.25s;
+      }
+      .btn-ghost:hover {
+        border-color: rgba(255, 92, 43, 0.5);
+        background: rgba(255, 92, 43, 0.06);
+      }
+
+      /* HERO RIGHT — visual card */
+      .hero-right {
+        position: relative;
+        animation: up 0.8s 0.3s ease both;
+      }
+
+      .hero-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 28px;
+        padding: 40px;
+        position: relative;
+        overflow: hidden;
+      }
+      .hero-card::before {
+        content: "";
+        position: absolute;
+        top: -60px;
+        right: -60px;
+        width: 260px;
+        height: 260px;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(255, 92, 43, 0.12),
+          transparent 70%
+        );
+      }
+
+      .pulse-monitor {
+        background: var(--bg);
+        border: 1px solid var(--faint);
+        border-radius: 16px;
+        padding: 24px;
+        margin-bottom: 24px;
+      }
+      .pm-label {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        color: var(--muted);
+        text-transform: uppercase;
+        margin-bottom: 16px;
+      }
+      /* animated SVG pulse line */
+      .pulse-svg {
+        width: 100%;
+        height: 60px;
+      }
+      .pulse-path {
+        stroke: url(#pulseG);
+        stroke-width: 2.5;
+        fill: none;
+        stroke-dasharray: 400;
+        stroke-dashoffset: 400;
+        animation: drawPulse 2s ease forwards 0.8s infinite;
+      }
+      @keyframes drawPulse {
+        0% {
+          stroke-dashoffset: 400;
+          opacity: 0;
+        }
+        20% {
+          opacity: 1;
+        }
+        100% {
+          stroke-dashoffset: 0;
+          opacity: 1;
+        }
+      }
+
+      .hero-metrics-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        margin-bottom: 24px;
+      }
+      .hm-card {
+        background: var(--bg);
+        border: 1px solid var(--faint);
+        border-radius: 14px;
+        padding: 20px 18px;
+      }
+      .hm-val {
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 32px;
+        font-weight: 900;
+        background: linear-gradient(135deg, var(--pulse), var(--gold));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        line-height: 1;
+      }
+      .hm-lbl {
+        font-size: 12px;
+        color: var(--muted);
+        margin-top: 4px;
+        font-weight: 400;
+      }
+
+      .hero-clients {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .client-avs {
+        display: flex;
+      }
+      .client-av {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        border: 2px solid var(--surface);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 13px;
+        font-weight: 700;
+        margin-left: -10px;
+      }
+      .client-av:first-child {
+        margin-left: 0;
+      }
+      .ca1 {
+        background: rgba(255, 92, 43, 0.2);
+        color: var(--pulse);
+      }
+      .ca2 {
+        background: rgba(255, 201, 74, 0.2);
+        color: var(--gold);
+      }
+      .ca3 {
+        background: rgba(255, 140, 66, 0.2);
+        color: var(--fire);
+      }
+      .ca4 {
+        background: rgba(200, 191, 181, 0.2);
+        color: var(--warm);
+      }
+      .client-text {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .client-text strong {
+        color: var(--cream);
+      }
+
+      @keyframes up {
+        from {
+          opacity: 0;
+          transform: translateY(26px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      /* ══ TICKER ══ */
+      .ticker {
+        position: relative;
+        z-index: 2;
+        overflow: hidden;
+        padding: 24px 0;
+        background: var(--bg2);
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+      }
+      .ticker-track {
+        display: flex;
+        width: max-content;
+        animation: tick 26s linear infinite;
+      }
+      .ticker-item {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 0 32px;
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 700;
+        font-size: 13px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: var(--faint);
+        white-space: nowrap;
+      }
+      .ticker-sep {
+        color: var(--pulse);
+        font-size: 10px;
+      }
+      @keyframes tick {
+        from {
+          transform: translateX(0);
+        }
+        to {
+          transform: translateX(-50%);
+        }
+      }
+
+      /* ══ SECTION COMMONS ══ */
+      .s-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: var(--pulse);
+        margin-bottom: 16px;
+      }
+      .s-label::before {
+        content: "";
+        width: 28px;
+        height: 2px;
+        background: linear-gradient(90deg, var(--pulse), var(--fire));
+        border-radius: 2px;
+      }
+
+      .s-title {
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: clamp(38px, 4.5vw, 60px);
+        font-weight: 900;
+        line-height: 1;
+        letter-spacing: -0.5px;
+        text-transform: uppercase;
+        margin-bottom: 18px;
+      }
+      .s-title .g {
+        background: linear-gradient(
+          110deg,
+          var(--pulse),
+          var(--fire),
+          var(--gold)
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      .s-sub {
+        color: var(--warm);
+        font-size: 17px;
+        font-weight: 300;
+        line-height: 1.75;
+        max-width: 500px;
+      }
+
+      /* ══ SERVICES ══ */
+      .services {
+        position: relative;
+        z-index: 2;
+        padding: 130px 68px;
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+      .svc-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        margin-bottom: 72px;
+        flex-wrap: wrap;
+        gap: 32px;
+      }
+      .svc-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2px;
+        background: var(--faint);
+        border-radius: 24px;
+        overflow: hidden;
+      }
+      .svc-card {
+        background: var(--surface);
+        padding: 46px 40px;
+        transition: all 0.3s;
+        position: relative;
+        overflow: hidden;
+        cursor: default;
+      }
+      .svc-card::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: linear-gradient(90deg, var(--pulse), var(--gold));
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.35s ease;
+      }
+      .svc-card:hover {
+        background: var(--surface2);
+      }
+      .svc-card:hover::after {
+        transform: scaleX(1);
+      }
+
+      .svc-num {
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 13px;
+        font-weight: 800;
+        letter-spacing: 3px;
+        color: var(--faint);
+        margin-bottom: 24px;
+      }
+      .svc-icon-wrap {
+        width: 56px;
+        height: 56px;
+        border-radius: 14px;
+        background: rgba(255, 92, 43, 0.1);
+        border: 1px solid rgba(255, 92, 43, 0.2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 26px;
+        margin-bottom: 24px;
+        transition: all 0.3s;
+      }
+      .svc-card:hover .svc-icon-wrap {
+        background: rgba(255, 92, 43, 0.18);
+        box-shadow: 0 0 24px rgba(255, 92, 43, 0.2);
+      }
+      .svc-card h3 {
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 22px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 12px;
+      }
+      .svc-card p {
+        color: var(--warm);
+        font-size: 15px;
+        line-height: 1.7;
+        font-weight: 300;
+      }
+      .svc-arrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: 20px;
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--pulse);
+        letter-spacing: 0.5px;
+        text-decoration: none;
+        transition: gap 0.2s;
+        font-family: "Barlow Condensed", sans-serif;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+      }
+      .svc-arrow:hover {
+        gap: 10px;
+      }
+
+      /* ══ WHY US ══ */
+      .why {
+        position: relative;
+        z-index: 2;
+        background: var(--bg2);
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+        padding: 130px 68px;
+      }
+      .why-inner {
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+      .why-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 100px;
+        align-items: center;
+      }
+      .why-right .s-sub {
+        max-width: none;
+      }
+
+      /* Big feature list */
+      .feat-list {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        margin-top: 40px;
+      }
+      .feat-item {
+        display: flex;
+        gap: 20px;
+        align-items: flex-start;
+        padding: 24px 0;
+        border-bottom: 1px solid var(--faint);
+        transition: all 0.2s;
+        cursor: default;
+      }
+      .feat-item:last-child {
+        border-bottom: none;
+      }
+      .feat-item:hover .feat-num {
+        color: var(--pulse);
+      }
+      .feat-num {
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 32px;
+        font-weight: 900;
+        color: var(--faint);
+        min-width: 52px;
+        line-height: 1;
+        transition: color 0.2s;
+      }
+      .feat-body h4 {
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 19px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 6px;
+      }
+      .feat-body p {
+        color: var(--warm);
+        font-size: 14px;
+        font-weight: 300;
+        line-height: 1.65;
+      }
+
+      /* Stats card on right */
+      .stats-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 28px;
+        padding: 48px;
+        position: relative;
+        overflow: hidden;
+      }
+      .stats-card::before {
+        content: "";
+        position: absolute;
+        top: -80px;
+        right: -80px;
+        width: 280px;
+        height: 280px;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(255, 92, 43, 0.1),
+          transparent 70%
+        );
+      }
+      .stats-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 32px;
+        position: relative;
+        z-index: 1;
+      }
+      .stat-item {
+      }
+      .stat-val {
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 54px;
+        font-weight: 900;
+        line-height: 1;
+        background: linear-gradient(135deg, var(--pulse), var(--gold));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      .stat-lbl {
+        font-size: 13px;
+        color: var(--muted);
+        margin-top: 6px;
+        font-weight: 400;
+        line-height: 1.4;
+      }
+      .stats-divider {
+        height: 1px;
+        background: var(--faint);
+        grid-column: span 2;
+        margin: 8px 0;
+      }
+
+      /* Pulse visual */
+      .pulse-visual {
+        margin-top: 32px;
+        padding: 24px;
+        background: var(--bg);
+        border: 1px solid var(--faint);
+        border-radius: 16px;
+        position: relative;
+        z-index: 1;
+      }
+      .pv-label {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        color: var(--muted);
+        text-transform: uppercase;
+        margin-bottom: 12px;
+      }
+      .pv-bar-wrap {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .pv-bar {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .pv-bar-lbl {
+        font-size: 12px;
+        color: var(--muted);
+        width: 80px;
+        font-weight: 500;
+      }
+      .pv-bar-track {
+        flex: 1;
+        height: 7px;
+        background: var(--faint);
+        border-radius: 4px;
+        overflow: hidden;
+      }
+      .pv-bar-fill {
+        height: 100%;
+        border-radius: 4px;
+        background: linear-gradient(90deg, var(--pulse), var(--gold));
+      }
+      .pv-bar-pct {
+        font-size: 12px;
+        color: var(--warm);
+        font-weight: 600;
+        width: 36px;
+        text-align: right;
+      }
+
+      /* ══ PROCESS ══ */
+      .process {
+        position: relative;
+        z-index: 2;
+        padding: 130px 68px;
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+      .process-head {
+        text-align: center;
+        margin-bottom: 80px;
+      }
+      .process-head .s-label {
+        justify-content: center;
+      }
+      .process-head .s-sub {
+        margin: 0 auto;
+      }
+
+      .steps-row {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 0;
+        position: relative;
+      }
+      .steps-connector {
+        position: absolute;
+        top: 44px;
+        left: 10%;
+        right: 10%;
+        height: 2px;
+        background: linear-gradient(
+          90deg,
+          var(--pulse),
+          var(--fire),
+          var(--gold),
+          var(--fire),
+          var(--pulse)
+        );
+        opacity: 0.15;
+      }
+      .step-item {
+        text-align: center;
+        padding: 0 16px;
+        position: relative;
+        z-index: 1;
+      }
+      .step-hex {
+        width: 88px;
+        height: 88px;
+        margin: 0 auto 24px;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+      }
+      .step-hex-bg {
+        position: absolute;
+        inset: 0;
+        clip-path: polygon(
+          50% 0%,
+          100% 25%,
+          100% 75%,
+          50% 100%,
+          0% 75%,
+          0% 25%
+        );
+        background: var(--surface);
+        transition: all 0.35s;
+      }
+      .step-item:hover .step-hex-bg {
+        background: linear-gradient(135deg, var(--pulse), var(--fire));
+      }
+      .step-hex-border {
+        position: absolute;
+        inset: -2px;
+        clip-path: polygon(
+          50% 0%,
+          100% 25%,
+          100% 75%,
+          50% 100%,
+          0% 75%,
+          0% 25%
+        );
+        background: linear-gradient(135deg, var(--pulse), var(--gold));
+        z-index: -1;
+        opacity: 0.4;
+      }
+      .step-n {
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 22px;
+        font-weight: 900;
+        background: linear-gradient(135deg, var(--pulse), var(--gold));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        position: relative;
+        z-index: 1;
+        transition: all 0.35s;
+      }
+      .step-item:hover .step-n {
+        -webkit-text-fill-color: #0f0c0a;
+      }
+      .step-emoji {
+        font-size: 18px;
+        position: relative;
+        z-index: 1;
+        margin-top: 2px;
+      }
+      .step-item h4 {
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 17px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 8px;
+      }
+      .step-item p {
+        color: var(--warm);
+        font-size: 13px;
+        line-height: 1.6;
+        font-weight: 300;
+      }
+
+      /* ══ STACK ══ */
+      .stack {
+        position: relative;
+        z-index: 2;
+        background: var(--bg2);
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+        padding: 100px 68px;
+      }
+      .stack-inner {
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+      .stack-head {
+        text-align: center;
+        margin-bottom: 56px;
+      }
+      .stack-head .s-label {
+        justify-content: center;
+      }
+      .stack-head .s-sub {
+        margin: 0 auto;
+      }
+      .stack-grid {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 12px;
+      }
+      .stack-tile {
+        background: var(--surface);
+        border: 1px solid var(--faint);
+        border-radius: 16px;
+        padding: 24px 16px;
+        text-align: center;
+        transition: all 0.3s;
+        cursor: default;
+      }
+      .stack-tile:hover {
+        border-color: var(--border2);
+        transform: translateY(-4px);
+        background: var(--surface2);
+        box-shadow: 0 12px 32px rgba(255, 92, 43, 0.12);
+      }
+      .st-icon {
+        font-size: 28px;
+        margin-bottom: 10px;
+      }
+      .st-name {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--muted);
+        letter-spacing: 0.5px;
+      }
+
+      /* ══ PORTFOLIO ══ */
+      .portfolio {
+        position: relative;
+        z-index: 2;
+        padding: 130px 68px;
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+      .port-head {
+        margin-bottom: 64px;
+      }
+      .port-grid {
+        display: grid;
+        grid-template-columns: 1.5fr 1fr 1fr;
+        grid-template-rows: auto auto;
+        gap: 16px;
+      }
+      .port-card {
+        background: var(--surface);
+        border: 1px solid var(--faint);
+        border-radius: 22px;
+        overflow: hidden;
+        transition: all 0.35s;
+        cursor: pointer;
+      }
+      .port-card:hover {
+        border-color: var(--border2);
+        transform: translateY(-4px);
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+      }
+      .port-card.big {
+        grid-row: span 2;
+      }
+      .port-thumb {
+        height: 220px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 52px;
+        position: relative;
+        overflow: hidden;
+      }
+      .port-card.big .port-thumb {
+        height: 320px;
+      }
+      .pt1 {
+        background: linear-gradient(
+          145deg,
+          #1a0a02,
+          #3d1800,
+          rgba(255, 92, 43, 0.15)
+        );
+      }
+      .pt2 {
+        background: linear-gradient(
+          145deg,
+          #0a1a10,
+          #003d1a,
+          rgba(59, 255, 150, 0.1)
+        );
+      }
+      .pt3 {
+        background: linear-gradient(
+          145deg,
+          #0a0a1a,
+          #1a1a3d,
+          rgba(91, 141, 255, 0.12)
+        );
+      }
+      .pt4 {
+        background: linear-gradient(
+          145deg,
+          #1a150a,
+          #3d2e00,
+          rgba(255, 201, 74, 0.12)
+        );
+      }
+      .pt5 {
+        background: linear-gradient(
+          145deg,
+          #1a0a10,
+          #3d001a,
+          rgba(255, 92, 120, 0.1)
+        );
+      }
+      .port-info {
+        padding: 24px 26px;
+        background: var(--surface);
+      }
+      .port-info h3 {
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 17px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 6px;
+      }
+      .port-info p {
+        color: var(--warm);
+        font-size: 13px;
+        margin-bottom: 14px;
+        font-weight: 300;
+      }
+      .port-tags {
+        display: flex;
+        gap: 7px;
+        flex-wrap: wrap;
+      }
+      .ptag {
+        font-size: 10px;
+        padding: 4px 10px;
+        background: var(--bg2);
+        border: 1px solid var(--faint);
+        border-radius: 4px;
+        color: var(--muted);
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+      }
+
+      /* ══ PRICING ══ */
+      .pricing {
+        position: relative;
+        z-index: 2;
+        background: var(--bg2);
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+        padding: 130px 68px;
+      }
+      .pricing-inner {
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+      .pricing-head {
+        text-align: center;
+        margin-bottom: 72px;
+      }
+      .pricing-head .s-label {
+        justify-content: center;
+      }
+      .pricing-head .s-sub {
+        margin: 0 auto;
+      }
+      .pricing-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+
+      .price-card {
+        background: var(--surface);
+        border: 1px solid var(--faint);
+        border-radius: 24px;
+        padding: 44px 40px;
+        position: relative;
+        overflow: hidden;
+        transition: all 0.3s;
+      }
+      .price-card:hover {
+        border-color: var(--border2);
+      }
+      .price-card.hot {
+        border-color: rgba(255, 92, 43, 0.3);
+        background: var(--surface2);
+      }
+      .price-card.hot::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          ellipse at top,
+          rgba(255, 92, 43, 0.07),
+          transparent 60%
+        );
+      }
+      .hot-badge {
+        position: absolute;
+        top: 24px;
+        right: 24px;
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        padding: 5px 14px;
+        border-radius: 4px;
+        background: linear-gradient(135deg, var(--pulse), var(--fire));
+        color: #0f0c0a;
+      }
+      .price-tier {
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 13px;
+        font-weight: 800;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 8px;
+      }
+      .price-name {
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 24px;
+        font-weight: 900;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 10px;
+      }
+      .price-desc {
+        color: var(--warm);
+        font-size: 14px;
+        font-weight: 300;
+        line-height: 1.65;
+        margin-bottom: 28px;
+      }
+      .price-amt {
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 52px;
+        font-weight: 900;
+        letter-spacing: -1px;
+        background: linear-gradient(135deg, var(--cream), var(--pulse));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        line-height: 1;
+      }
+      .price-amt sub {
+        font-size: 22px;
+        font-weight: 700;
+        -webkit-text-fill-color: var(--muted);
+      }
+      .price-period {
+        color: var(--muted);
+        font-size: 13px;
+        margin-bottom: 32px;
+      }
+      .divider {
+        height: 1px;
+        background: var(--faint);
+        margin-bottom: 28px;
+      }
+      .price-feats {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-bottom: 36px;
+      }
+      .price-feats li {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        font-size: 14px;
+        font-weight: 300;
+        color: var(--warm);
+      }
+      .price-feats li::before {
+        content: "◆";
+        color: var(--pulse);
+        font-size: 9px;
+        flex-shrink: 0;
+        margin-top: 4px;
+      }
+      .pbtn {
+        width: 100%;
+        padding: 15px;
+        border-radius: 10px;
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 800;
+        font-size: 15px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: all 0.25s;
+      }
+      .pbtn-outline {
+        background: transparent;
+        border: 1px solid var(--border2);
+        color: var(--cream);
+      }
+      .pbtn-outline:hover {
+        background: rgba(255, 92, 43, 0.07);
+        border-color: rgba(255, 92, 43, 0.4);
+      }
+      .pbtn-fill {
+        background: linear-gradient(135deg, var(--pulse), var(--fire));
+        border: none;
+        color: #0f0c0a;
+      }
+      .pbtn-fill:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 32px rgba(255, 92, 43, 0.4);
+      }
+
+      /* ══ TESTIMONIALS ══ */
+      .testi {
+        position: relative;
+        z-index: 2;
+        padding: 130px 68px;
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+      .testi-head {
+        text-align: center;
+        margin-bottom: 72px;
+      }
+      .testi-head .s-label {
+        justify-content: center;
+      }
+      .testi-head .s-sub {
+        margin: 0 auto;
+      }
+      .testi-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+      .t-card {
+        background: var(--surface);
+        border: 1px solid var(--faint);
+        border-radius: 22px;
+        padding: 36px;
+        transition: all 0.3s;
+        position: relative;
+        overflow: hidden;
+      }
+      .t-card:hover {
+        border-color: var(--border2);
+        transform: translateY(-3px);
+      }
+      .t-card::before {
+        content: '"';
+        position: absolute;
+        top: 16px;
+        right: 24px;
+        font-size: 80px;
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 900;
+        color: var(--faint);
+        line-height: 1;
+      }
+      .t-stars {
+        color: var(--gold);
+        font-size: 14px;
+        letter-spacing: 2px;
+        margin-bottom: 16px;
+      }
+      .t-quote {
+        font-size: 15px;
+        line-height: 1.8;
+        color: var(--warm);
+        font-weight: 300;
+        margin-bottom: 28px;
+        position: relative;
+        z-index: 1;
+      }
+      .t-author {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .t-av {
+        width: 44px;
+        height: 44px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 18px;
+        font-weight: 900;
+        flex-shrink: 0;
+      }
+      .av1 {
+        background: rgba(255, 92, 43, 0.15);
+        color: var(--pulse);
+      }
+      .av2 {
+        background: rgba(255, 201, 74, 0.15);
+        color: var(--gold);
+      }
+      .av3 {
+        background: rgba(255, 140, 66, 0.15);
+        color: var(--fire);
+      }
+      .av4 {
+        background: rgba(200, 191, 181, 0.1);
+        color: var(--warm);
+      }
+      .av5 {
+        background: rgba(255, 92, 43, 0.1);
+        color: var(--pulse);
+      }
+      .av6 {
+        background: rgba(255, 201, 74, 0.1);
+        color: var(--gold);
+      }
+      .t-name {
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 16px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+      .t-role {
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      /* ══ BRAND IDENTITY ══ */
+      .brand {
+        position: relative;
+        z-index: 2;
+        background: var(--bg2);
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+        padding: 130px 68px;
+      }
+      .brand-inner {
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+      .brand-head {
+        text-align: center;
+        margin-bottom: 72px;
+      }
+      .brand-head .s-label {
+        justify-content: center;
+      }
+      .brand-head .s-sub {
+        margin: 0 auto;
+      }
+      .brand-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+      .brand-card {
+        background: var(--surface);
+        border: 1px solid var(--faint);
+        border-radius: 22px;
+        padding: 38px;
+      }
+      .bcard-title {
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 28px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .bcard-title::before {
+        content: "";
+        width: 20px;
+        height: 2px;
+        background: var(--pulse);
+        border-radius: 2px;
+      }
+
+      /* Palette */
+      .pal-grid {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .pal-swatch {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 9px;
+      }
+      .pal-color {
+        width: 54px;
+        height: 54px;
+        border-radius: 12px;
+      }
+      .pal-hex {
+        font-size: 10px;
+        color: var(--muted);
+        font-weight: 500;
+        letter-spacing: 0.3px;
+      }
+      .pal-name {
+        font-size: 9px;
+        color: var(--faint);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      /* Typography sample */
+      .type-display {
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 52px;
+        font-weight: 900;
+        text-transform: uppercase;
+        letter-spacing: -1px;
+        background: linear-gradient(
+          110deg,
+          var(--pulse),
+          var(--fire),
+          var(--gold)
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        line-height: 0.95;
+      }
+      .type-body-sample {
+        margin-top: 20px;
+        color: var(--warm);
+        font-size: 15px;
+        line-height: 1.7;
+        font-weight: 300;
+      }
+      .type-meta {
+        font-size: 10px;
+        color: var(--faint);
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        margin-top: 10px;
+      }
+
+      /* Logo variants */
+      .lv-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .lv-row {
+        padding: 20px 22px;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        gap: 13px;
+      }
+      .lv-dark {
+        background: var(--bg);
+        border: 1px solid var(--faint);
+      }
+      .lv-light {
+        background: #f5f0eb;
+      }
+      .lv-pulse {
+        background: linear-gradient(135deg, var(--pulse), var(--fire));
+      }
+      .lv-wm {
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 900;
+        font-size: 16px;
+        letter-spacing: 0.5px;
+        line-height: 1;
+      }
+      .lv-wm-top {
+        display: block;
+        font-size: 16px;
+      }
+      .lv-wm-bot {
+        display: block;
+        font-size: 9px;
+        letter-spacing: 3px;
+        font-weight: 700;
+        margin-top: 1px;
+      }
+      .lv-dark .lv-wm {
+        color: var(--cream);
+      }
+      .lv-dark .lv-wm-bot {
+        color: var(--pulse);
+      }
+      .lv-light .lv-wm {
+        color: #1c1815;
+      }
+      .lv-light .lv-wm-bot {
+        color: #ff5c2b;
+      }
+      .lv-pulse .lv-wm {
+        color: #0f0c0a;
+      }
+      .lv-pulse .lv-wm-bot {
+        color: rgba(15, 12, 10, 0.6);
+      }
+
+      /* ══ FAQ ══ */
+      .faq {
+        position: relative;
+        z-index: 2;
+        padding: 130px 68px;
+        max-width: 900px;
+        margin: 0 auto;
+      }
+      .faq-head {
+        text-align: center;
+        margin-bottom: 72px;
+      }
+      .faq-head .s-label {
+        justify-content: center;
+      }
+      .faq-head .s-sub {
+        margin: 0 auto;
+      }
+      .faq-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .faq-item {
+        background: var(--surface);
+        border: 1px solid var(--faint);
+        border-radius: 14px;
+        overflow: hidden;
+        transition: border-color 0.2s;
+      }
+      .faq-item.open {
+        border-color: var(--border2);
+      }
+      .faq-q {
+        padding: 22px 26px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        cursor: pointer;
+        gap: 16px;
+      }
+      .faq-q span {
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 17px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        flex: 1;
+      }
+      .faq-icon {
+        width: 30px;
+        height: 30px;
+        border-radius: 8px;
+        background: var(--surface2);
+        border: 1px solid var(--faint);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        flex-shrink: 0;
+        color: var(--muted);
+        transition: all 0.3s;
+      }
+      .faq-item.open .faq-icon {
+        background: rgba(255, 92, 43, 0.12);
+        border-color: rgba(255, 92, 43, 0.3);
+        color: var(--pulse);
+        transform: rotate(180deg);
+      }
+      .faq-body {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.35s ease;
+      }
+      .faq-body-inner {
+        padding: 0 26px 22px;
+        color: var(--warm);
+        font-size: 15px;
+        line-height: 1.75;
+        font-weight: 300;
+      }
+
+      /* ══ CTA ══ */
+      .cta-section {
+        position: relative;
+        z-index: 2;
+        background: var(--surface);
+        border-top: 1px solid var(--border);
+        padding: 140px 68px;
+        text-align: center;
+        overflow: hidden;
+      }
+      .cta-section::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          ellipse 70% 70% at 50% 50%,
+          rgba(255, 92, 43, 0.07),
+          transparent 70%
+        );
+      }
+      /* Decorative pulse lines */
+      .cta-section::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--pulse),
+          var(--gold),
+          var(--pulse),
+          transparent
+        );
+      }
+      .cta-inner {
+        position: relative;
+        z-index: 2;
+        max-width: 800px;
+        margin: 0 auto;
+      }
+      .cta-inner .s-label {
+        justify-content: center;
+      }
+      .cta-inner .s-title {
+        font-size: clamp(44px, 6vw, 80px);
+      }
+      .cta-inner .s-sub {
+        margin: 18px auto 52px;
+      }
+      .cta-btns {
+        display: flex;
+        gap: 14px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      /* ══ FOOTER ══ */
+      footer {
+        position: relative;
+        z-index: 2;
+        background: var(--bg2);
+        border-top: 1px solid var(--border);
+        padding: 72px 68px 40px;
+      }
+      .footer-top {
+        display: grid;
+        grid-template-columns: 1.4fr 1fr 1fr 1fr;
+        gap: 60px;
+        margin-bottom: 60px;
+      }
+      .footer-brand p {
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.75;
+        font-weight: 300;
+        max-width: 240px;
+        margin-top: 20px;
+      }
+      .social-row {
+        display: flex;
+        gap: 10px;
+        margin-top: 24px;
+      }
+      .soc-ico {
+        width: 38px;
+        height: 38px;
+        border-radius: 9px;
+        background: var(--surface);
+        border: 1px solid var(--faint);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        text-decoration: none;
+        transition: all 0.2s;
+      }
+      .soc-ico:hover {
+        border-color: var(--pulse);
+        box-shadow: 0 0 14px rgba(255, 92, 43, 0.25);
+        transform: translateY(-2px);
+      }
+      .footer-col h5 {
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 12px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        color: var(--faint);
+        margin-bottom: 22px;
+      }
+      .footer-col ul {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .footer-col a {
+        color: var(--muted);
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 300;
+        transition: color 0.2s;
+      }
+      .footer-col a:hover {
+        color: var(--cream);
+      }
+      .footer-bottom {
+        border-top: 1px solid var(--faint);
+        padding-top: 28px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 16px;
+      }
+      .footer-bottom p {
+        color: var(--faint);
+        font-size: 13px;
+      }
+      .footer-avail {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .avail-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--pulse);
+        box-shadow: 0 0 8px var(--pulse);
+        animation: pulse 2s infinite;
+      }
+
+      /* ══ RESPONSIVE ══ */
+      @media (max-width: 1024px) {
+        nav {
+          padding: 0 24px;
+        }
+        .nav-links,
+        .nav-login {
+          display: none;
+        }
+        .hero {
+          grid-template-columns: 1fr;
+          padding: 100px 24px 60px;
+          gap: 48px;
+        }
+        .hero-right {
+          order: -1;
+        }
+        .services,
+        .portfolio,
+        .testi,
+        .brand,
+        .process,
+        .pricing,
+        .faq,
+        .cta-section {
+          padding: 80px 24px;
+        }
+        .why {
+          padding: 80px 24px;
+        }
+        .stack {
+          padding: 80px 24px;
+        }
+        .why-grid {
+          grid-template-columns: 1fr;
+        }
+        .svc-grid {
+          grid-template-columns: 1fr;
+        }
+        .port-grid,
+        .pricing-grid,
+        .testi-grid,
+        .brand-grid {
+          grid-template-columns: 1fr;
+        }
+        .port-card.big {
+          grid-row: span 1;
+        }
+        .port-card.big .port-thumb {
+          height: 220px;
+        }
+        .steps-row {
+          grid-template-columns: 1fr 1fr;
+          gap: 40px;
+        }
+        .steps-connector {
+          display: none;
+        }
+        .stack-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+        .footer-top {
+          grid-template-columns: 1fr 1fr;
+        }
+        footer {
+          padding: 60px 24px 32px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="blob b3"></div>
+
+    <!-- ══ NAV ══ -->
+    <nav>
+      <a href="#" class="logo">
+        <!-- INLINE NAV MARK -->
+        <svg
+          class="logo-icon"
+          viewBox="0 0 48 56"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <defs>
+            <linearGradient id="nm1" x1="0" y1="0" x2="1" y2="1">
+              <stop stop-color="#FF5C2B" />
+              <stop offset="1" stop-color="#FFC94A" />
+            </linearGradient>
+            <filter id="ngf">
+              <feGaussianBlur stdDeviation="1.2" result="b" />
+              <feMerge>
+                <feMergeNode in="b" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+          <!-- Hex -->
+          <path
+            d="M24 2 L46 14 L46 42 L24 54 L2 42 L2 14 Z"
+            fill="#1C1815"
+            stroke="url(#nm1)"
+            stroke-width="1.5"
+            stroke-opacity=".5"
+          />
+          <!-- Pulse waveform -->
+          <line
+            x1="4"
+            y1="28"
+            x2="12"
+            y2="28"
+            stroke="url(#nm1)"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            filter="url(#ngf)"
+          />
+          <polyline
+            points="12,28 16,28 19,18 22,38 25,28 28,28"
+            stroke="url(#nm1)"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            fill="none"
+            filter="url(#ngf)"
+          />
+          <polyline
+            points="28,28 31,28 33,22 35,34 37,28 41,28"
+            stroke="url(#nm1)"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            fill="none"
+            filter="url(#ngf)"
+            opacity=".7"
+          />
+          <line
+            x1="41"
+            y1="28"
+            x2="44"
+            y2="28"
+            stroke="url(#nm1)"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            filter="url(#ngf)"
+            opacity=".45"
+          />
+          <!-- Center dot -->
+          <circle cx="24" cy="28" r="3" fill="#FFC94A" filter="url(#ngf)" />
+        </svg>
+        <div class="logo-wm">
+          <span class="top">CorePulse</span>
+          <span class="bot">Studio</span>
+        </div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+      </ul>
+      <div class="nav-right">
+        <button class="nav-login">Login</button>
+        <button class="nav-cta">Start a Project →</button>
+      </div>
+    </nav>
+
+    <!-- ══ HERO ══ -->
+    <section class="hero">
+      <div class="hero-left">
+        <div class="hero-tag">
+          <div class="hero-tag-dot"></div>
+          SaaS · Web · Mobile Studio
+        </div>
+        <h1 class="hero-h1">
+          <span class="plain">The Pulse</span>
+          <span class="plain">at the</span>
+          <span class="accent">Core of Your</span>
+          <span class="accent">Product.</span>
+        </h1>
+        <p class="hero-p">
+          CorePulse Studio designs and builds SaaS platforms, websites, and
+          mobile apps that beat with purpose — fast, beautiful, and built to
+          scale.
+        </p>
+        <div class="hero-btns">
+          <button class="btn-prime">Start Your Project →</button>
+          <button class="btn-ghost">View Our Work ↗</button>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="hero-card">
+          <!-- Animated pulse monitor -->
+          <div class="pulse-monitor">
+            <div class="pm-label">Live Product Pulse</div>
+            <svg
+              class="pulse-svg"
+              viewBox="0 0 340 60"
+              preserveAspectRatio="none"
+            >
+              <defs>
+                <linearGradient id="pulseG" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#FF5C2B" />
+                  <stop offset="50%" stop-color="#FF8C42" />
+                  <stop offset="100%" stop-color="#FFC94A" />
+                </linearGradient>
+              </defs>
+              <!-- Background faint line -->
+              <line
+                x1="0"
+                y1="30"
+                x2="340"
+                y2="30"
+                stroke="#3D3830"
+                stroke-width="1"
+              />
+              <!-- Pulse waveform path -->
+              <path
+                class="pulse-path"
+                d="M0,30 L40,30 L55,30 L65,8 L75,52 L85,30 L100,30 L112,30 L120,18 L128,42 L136,30 L160,30 L180,30 L200,30 L215,30 L225,10 L235,50 L245,30 L260,30 L275,30 L285,20 L293,40 L300,30 L340,30"
+              />
+              <!-- Glow dot at current position -->
+              <circle
+                cx="300"
+                cy="30"
+                r="5"
+                fill="#FF5C2B"
+                opacity=".6"
+                filter="url(#ngf)"
+              >
+                <animate
+                  attributeName="opacity"
+                  values=".6;1;.6"
+                  dur="1.5s"
+                  repeatCount="indefinite"
+                />
+              </circle>
+            </svg>
+          </div>
+          <!-- Metrics -->
+          <div class="hero-metrics-grid">
+            <div class="hm-card">
+              <div class="hm-val">150+</div>
+              <div class="hm-lbl">Projects shipped</div>
+            </div>
+            <div class="hm-card">
+              <div class="hm-val">98%</div>
+              <div class="hm-lbl">Client satisfaction</div>
+            </div>
+            <div class="hm-card">
+              <div class="hm-val">8wk</div>
+              <div class="hm-lbl">Avg. MVP time</div>
+            </div>
+            <div class="hm-card">
+              <div class="hm-val">40+</div>
+              <div class="hm-lbl">Startups helped</div>
+            </div>
+          </div>
+          <!-- Clients -->
+          <div class="hero-clients">
+            <div class="client-avs">
+              <div class="client-av ca1">A</div>
+              <div class="client-av ca2">M</div>
+              <div class="client-av ca3">R</div>
+              <div class="client-av ca4">J</div>
+            </div>
+            <div class="client-text">
+              Trusted by <strong>40+ founders</strong> worldwide
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ TICKER ══ -->
+    <div class="ticker">
+      <div class="ticker-track">
+        <div class="ticker-item">
+          SaaS Development <span class="ticker-sep">◆</span>
+        </div>
+        <div class="ticker-item">
+          Web Design <span class="ticker-sep">◆</span>
+        </div>
+        <div class="ticker-item">
+          Mobile Apps <span class="ticker-sep">◆</span>
+        </div>
+        <div class="ticker-item">
+          UI/UX Design <span class="ticker-sep">◆</span>
+        </div>
+        <div class="ticker-item">
+          Brand Identity <span class="ticker-sep">◆</span>
+        </div>
+        <div class="ticker-item">
+          Product Strategy <span class="ticker-sep">◆</span>
+        </div>
+        <div class="ticker-item">
+          React & Next.js <span class="ticker-sep">◆</span>
+        </div>
+        <div class="ticker-item">
+          iOS & Android <span class="ticker-sep">◆</span>
+        </div>
+        <div class="ticker-item">
+          SaaS Development <span class="ticker-sep">◆</span>
+        </div>
+        <div class="ticker-item">
+          Web Design <span class="ticker-sep">◆</span>
+        </div>
+        <div class="ticker-item">
+          Mobile Apps <span class="ticker-sep">◆</span>
+        </div>
+        <div class="ticker-item">
+          UI/UX Design <span class="ticker-sep">◆</span>
+        </div>
+        <div class="ticker-item">
+          Brand Identity <span class="ticker-sep">◆</span>
+        </div>
+        <div class="ticker-item">
+          Product Strategy <span class="ticker-sep">◆</span>
+        </div>
+        <div class="ticker-item">
+          React & Next.js <span class="ticker-sep">◆</span>
+        </div>
+        <div class="ticker-item">
+          iOS & Android <span class="ticker-sep">◆</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ SERVICES ══ -->
+    <section id="services" class="services">
+      <div class="svc-head">
+        <div>
+          <div class="s-label">What We Do</div>
+          <h2 class="s-title">
+            Services That <span class="g">Drive Results</span>
+          </h2>
+        </div>
+        <p class="s-sub">
+          End-to-end digital product development — from the first wireframe to
+          the day you hit 100k users.
+        </p>
+      </div>
+      <div class="svc-grid">
+        <div class="svc-card">
+          <div class="svc-num">01 — CORE</div>
+          <div class="svc-icon-wrap">⚡</div>
+          <h3>SaaS Development</h3>
+          <p>
+            Full-stack SaaS platforms built with modern architecture. Auth,
+            billing, dashboards, APIs — from MVP to enterprise-grade.
+          </p>
+          <a href="#" class="svc-arrow">Explore →</a>
+        </div>
+        <div class="svc-card">
+          <div class="svc-num">02 — CORE</div>
+          <div class="svc-icon-wrap">🌐</div>
+          <h3>Website Design & Dev</h3>
+          <p>
+            Blazing-fast, conversion-optimised websites. Marketing sites and web
+            apps that look stunning and perform under pressure.
+          </p>
+          <a href="#" class="svc-arrow">Explore →</a>
+        </div>
+        <div class="svc-card">
+          <div class="svc-num">03 — CORE</div>
+          <div class="svc-icon-wrap">📱</div>
+          <h3>Mobile App Development</h3>
+          <p>
+            Native iOS & Android or cross-platform apps. Clean UI, seamless UX,
+            and backend integrations that hold up at scale.
+          </p>
+          <a href="#" class="svc-arrow">Explore →</a>
+        </div>
+        <div class="svc-card">
+          <div class="svc-num">04 — DESIGN</div>
+          <div class="svc-icon-wrap">🎨</div>
+          <h3>UI/UX Design</h3>
+          <p>
+            Research-driven design systems, wireframes, and interactive
+            prototypes. Every interaction is intentional and delightful.
+          </p>
+          <a href="#" class="svc-arrow">Explore →</a>
+        </div>
+        <div class="svc-card">
+          <div class="svc-num">05 — DESIGN</div>
+          <div class="svc-icon-wrap">🏷️</div>
+          <h3>Brand Identity</h3>
+          <p>
+            Logos, color systems, typography and guidelines — brand identities
+            that are distinctive, memorable, and built to last.
+          </p>
+          <a href="#" class="svc-arrow">Explore →</a>
+        </div>
+        <div class="svc-card">
+          <div class="svc-num">06 — STRATEGY</div>
+          <div class="svc-icon-wrap">🚀</div>
+          <h3>Product Strategy</h3>
+          <p>
+            Market research, feature roadmaps and go-to-market planning. We help
+            you build the right thing before building it right.
+          </p>
+          <a href="#" class="svc-arrow">Explore →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ WHY US ══ -->
+    <section class="why">
+      <div class="why-inner">
+        <div class="why-grid">
+          <div>
+            <div class="s-label">Why CorePulse</div>
+            <h2 class="s-title">
+              A Studio with <span class="g">Real Pulse</span>
+            </h2>
+            <p class="s-sub">
+              We're not a bloated agency. We're a focused, senior team obsessed
+              with shipping products that actually work.
+            </p>
+            <div class="feat-list">
+              <div class="feat-item">
+                <div class="feat-num">01</div>
+                <div class="feat-body">
+                  <h4>Speed without shortcuts</h4>
+                  <p>
+                    2-week sprints, weekly demos. You see real, working product
+                    every step of the way.
+                  </p>
+                </div>
+              </div>
+              <div class="feat-item">
+                <div class="feat-num">02</div>
+                <div class="feat-body">
+                  <h4>Senior talent only</h4>
+                  <p>
+                    No junior handoffs. Your project is handled by experienced
+                    designers and engineers from day one.
+                  </p>
+                </div>
+              </div>
+              <div class="feat-item">
+                <div class="feat-num">03</div>
+                <div class="feat-body">
+                  <h4>Built to scale from day one</h4>
+                  <p>
+                    Clean architecture, documented code, and infrastructure
+                    designed to grow with your ambitions.
+                  </p>
+                </div>
+              </div>
+              <div class="feat-item">
+                <div class="feat-num">04</div>
+                <div class="feat-body">
+                  <h4>Zero failed launches</h4>
+                  <p>
+                    150+ projects shipped. Not one missed launch. We treat your
+                    deadline as a core product requirement.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="stats-card">
+              <div class="stats-grid">
+                <div class="stat-item">
+                  <div class="stat-val">150+</div>
+                  <div class="stat-lbl">Products shipped globally</div>
+                </div>
+                <div class="stat-item">
+                  <div class="stat-val">98%</div>
+                  <div class="stat-lbl">Client retention rate</div>
+                </div>
+                <div class="stats-divider"></div>
+                <div class="stat-item">
+                  <div class="stat-val">8wk</div>
+                  <div class="stat-lbl">Average MVP delivery</div>
+                </div>
+                <div class="stat-item">
+                  <div class="stat-val">0</div>
+                  <div class="stat-lbl">Failed launches ever</div>
+                </div>
+              </div>
+              <div class="pulse-visual">
+                <div class="pv-label">Client satisfaction scores</div>
+                <div class="pv-bar-wrap">
+                  <div class="pv-bar">
+                    <span class="pv-bar-lbl">Design</span>
+                    <div class="pv-bar-track">
+                      <div class="pv-bar-fill" style="width: 97%"></div>
+                    </div>
+                    <span class="pv-bar-pct">97%</span>
+                  </div>
+                  <div class="pv-bar">
+                    <span class="pv-bar-lbl">Speed</span>
+                    <div class="pv-bar-track">
+                      <div class="pv-bar-fill" style="width: 95%"></div>
+                    </div>
+                    <span class="pv-bar-pct">95%</span>
+                  </div>
+                  <div class="pv-bar">
+                    <span class="pv-bar-lbl">Communication</span>
+                    <div class="pv-bar-track">
+                      <div class="pv-bar-fill" style="width: 99%"></div>
+                    </div>
+                    <span class="pv-bar-pct">99%</span>
+                  </div>
+                  <div class="pv-bar">
+                    <span class="pv-bar-lbl">Quality</span>
+                    <div class="pv-bar-track">
+                      <div class="pv-bar-fill" style="width: 98%"></div>
+                    </div>
+                    <span class="pv-bar-pct">98%</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ PROCESS ══ -->
+    <section id="process" class="process">
+      <div class="process-head">
+        <div class="s-label">How We Work</div>
+        <h2 class="s-title">5 Steps. <span class="g">One Heartbeat.</span></h2>
+        <p class="s-sub">
+          A proven flow from raw idea to live product — transparent,
+          collaborative, and relentlessly focused on results.
+        </p>
+      </div>
+      <div class="steps-row">
+        <div class="steps-connector"></div>
+        <div class="step-item">
+          <div class="step-hex">
+            <div class="step-hex-border"></div>
+            <div class="step-hex-bg"></div>
+            <div class="step-n">01</div>
+            <div class="step-emoji">🔍</div>
+          </div>
+          <h4>Discover</h4>
+          <p>
+            Goals, users, market. We define what to build and why before drawing
+            a single frame.
+          </p>
+        </div>
+        <div class="step-item">
+          <div class="step-hex">
+            <div class="step-hex-border"></div>
+            <div class="step-hex-bg"></div>
+            <div class="step-n">02</div>
+            <div class="step-emoji">🗺️</div>
+          </div>
+          <h4>Strategise</h4>
+          <p>
+            Product roadmap, feature scope, tech decisions. A plan you sign off
+            on before we build.
+          </p>
+        </div>
+        <div class="step-item">
+          <div class="step-hex">
+            <div class="step-hex-border"></div>
+            <div class="step-hex-bg"></div>
+            <div class="step-n">03</div>
+            <div class="step-emoji">🎨</div>
+          </div>
+          <h4>Design</h4>
+          <p>
+            Full UI/UX — wireframes to pixel-perfect screens. You approve before
+            code is written.
+          </p>
+        </div>
+        <div class="step-item">
+          <div class="step-hex">
+            <div class="step-hex-border"></div>
+            <div class="step-hex-bg"></div>
+            <div class="step-n">04</div>
+            <div class="step-emoji">⚙️</div>
+          </div>
+          <h4>Build</h4>
+          <p>
+            Agile 2-week sprints. Weekly demos. Clean, tested, documented code
+            throughout.
+          </p>
+        </div>
+        <div class="step-item">
+          <div class="step-hex">
+            <div class="step-hex-border"></div>
+            <div class="step-hex-bg"></div>
+            <div class="step-n">05</div>
+            <div class="step-emoji">🚀</div>
+          </div>
+          <h4>Launch & Grow</h4>
+          <p>
+            QA, deployment, monitoring. We stay with you post-launch and help
+            you scale.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ TECH STACK ══ -->
+    <section class="stack">
+      <div class="stack-inner">
+        <div class="stack-head">
+          <div class="s-label">Our Tech Stack</div>
+          <h2 class="s-title">
+            Built with the <span class="g">Best Tools</span>
+          </h2>
+          <p class="s-sub">
+            Modern, proven, scalable. No legacy frameworks. No technical debt
+            surprises.
+          </p>
+        </div>
+        <div class="stack-grid">
+          <div class="stack-tile">
+            <div class="st-icon">⚛️</div>
+            <div class="st-name">React</div>
+          </div>
+          <div class="stack-tile">
+            <div class="st-icon">▲</div>
+            <div class="st-name">Next.js</div>
+          </div>
+          <div class="stack-tile">
+            <div class="st-icon">🟦</div>
+            <div class="st-name">TypeScript</div>
+          </div>
+          <div class="stack-tile">
+            <div class="st-icon">🟢</div>
+            <div class="st-name">Node.js</div>
+          </div>
+          <div class="stack-tile">
+            <div class="st-icon">🐘</div>
+            <div class="st-name">PostgreSQL</div>
+          </div>
+          <div class="stack-tile">
+            <div class="st-icon">🔥</div>
+            <div class="st-name">Firebase</div>
+          </div>
+          <div class="stack-tile">
+            <div class="st-icon">📱</div>
+            <div class="st-name">React Native</div>
+          </div>
+          <div class="stack-tile">
+            <div class="st-icon">🐍</div>
+            <div class="st-name">Python</div>
+          </div>
+          <div class="stack-tile">
+            <div class="st-icon">☁️</div>
+            <div class="st-name">AWS</div>
+          </div>
+          <div class="stack-tile">
+            <div class="st-icon">🐳</div>
+            <div class="st-name">Docker</div>
+          </div>
+          <div class="stack-tile">
+            <div class="st-icon">🎨</div>
+            <div class="st-name">Figma</div>
+          </div>
+          <div class="stack-tile">
+            <div class="st-icon">💳</div>
+            <div class="st-name">Stripe</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ PORTFOLIO ══ -->
+    <section id="work" class="portfolio">
+      <div class="port-head">
+        <div class="s-label">Our Work</div>
+        <h2 class="s-title">
+          Products We've <span class="g">Brought to Life</span>
+        </h2>
+        <p class="s-sub">
+          From day-one ideas to funded companies — here's what the pulse looks
+          like.
+        </p>
+      </div>
+      <div class="port-grid">
+        <div class="port-card big">
+          <div class="port-thumb pt1">🔥</div>
+          <div class="port-info">
+            <h3>IgniteSaaS — Analytics Platform</h3>
+            <p>Real-time business intelligence for e-commerce brands</p>
+            <div class="port-tags">
+              <span class="ptag">SaaS</span><span class="ptag">React</span
+              ><span class="ptag">Node.js</span
+              ><span class="ptag">Dashboard</span>
+            </div>
+          </div>
+        </div>
+        <div class="port-card">
+          <div class="port-thumb pt2">🌿</div>
+          <div class="port-info">
+            <h3>GreenPath — Mobile App</h3>
+            <p>Sustainability tracker for iOS & Android</p>
+            <div class="port-tags">
+              <span class="ptag">Mobile</span
+              ><span class="ptag">React Native</span>
+            </div>
+          </div>
+        </div>
+        <div class="port-card">
+          <div class="port-thumb pt3">🔷</div>
+          <div class="port-info">
+            <h3>Vaultify — Fintech SaaS</h3>
+            <p>Personal finance & investment management</p>
+            <div class="port-tags">
+              <span class="ptag">SaaS</span><span class="ptag">FinTech</span>
+            </div>
+          </div>
+        </div>
+        <div class="port-card">
+          <div class="port-thumb pt4">💎</div>
+          <div class="port-info">
+            <h3>Lumé — Luxury E-Commerce</h3>
+            <p>Beauty brand website & online store</p>
+            <div class="port-tags">
+              <span class="ptag">Website</span><span class="ptag">Next.js</span>
+            </div>
+          </div>
+        </div>
+        <div class="port-card">
+          <div class="port-thumb pt5">🏥</div>
+          <div class="port-info">
+            <h3>MediLink — Health App</h3>
+            <p>Doctor scheduling & telehealth platform</p>
+            <div class="port-tags">
+              <span class="ptag">Mobile</span
+              ><span class="ptag">HealthTech</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ PRICING ══ -->
+    <section id="pricing" class="pricing">
+      <div class="pricing-inner">
+        <div class="pricing-head">
+          <div class="s-label">Transparent Pricing</div>
+          <h2 class="s-title">
+            Honest Packages. <span class="g">Real Value.</span>
+          </h2>
+          <p class="s-sub">
+            No hidden fees. No scope surprises. Pick the tier that matches your
+            stage and ambitions.
+          </p>
+        </div>
+        <div class="pricing-grid">
+          <div class="price-card">
+            <div class="price-tier">Tier 01</div>
+            <div class="price-name">Starter</div>
+            <div class="price-desc">
+              Validate your idea with a polished, production-ready MVP.
+            </div>
+            <div class="price-amt"><sub>$</sub>4,999</div>
+            <div class="price-period">one-time project fee</div>
+            <div class="divider"></div>
+            <ul class="price-feats">
+              <li>Landing page or simple web app</li>
+              <li>UI/UX design included</li>
+              <li>Mobile-responsive build</li>
+              <li>2 rounds of revisions</li>
+              <li>4-week delivery</li>
+              <li>30-day post-launch support</li>
+            </ul>
+            <button class="pbtn pbtn-outline">Get Started</button>
+          </div>
+          <div class="price-card hot">
+            <div class="hot-badge">Most Popular</div>
+            <div class="price-tier">Tier 02</div>
+            <div class="price-name">Growth</div>
+            <div class="price-desc">
+              Build the full product and go to market with confidence.
+            </div>
+            <div class="price-amt"><sub>$</sub>14,999</div>
+            <div class="price-period">one-time project fee</div>
+            <div class="divider"></div>
+            <ul class="price-feats">
+              <li>Full SaaS or mobile app</li>
+              <li>Complete design system</li>
+              <li>Auth, billing & dashboard</li>
+              <li>Backend API development</li>
+              <li>8-week delivery</li>
+              <li>90-day post-launch support</li>
+            </ul>
+            <button class="pbtn pbtn-fill">Get Started →</button>
+          </div>
+          <div class="price-card">
+            <div class="price-tier">Tier 03</div>
+            <div class="price-name">Scale</div>
+            <div class="price-desc">
+              Dedicated team, unlimited scope, ongoing partnership.
+            </div>
+            <div class="price-amt">Custom</div>
+            <div class="price-period">monthly retainer</div>
+            <div class="divider"></div>
+            <ul class="price-feats">
+              <li>Dedicated dev + design team</li>
+              <li>Unlimited features & revisions</li>
+              <li>Custom integrations & APIs</li>
+              <li>Product strategy & roadmap</li>
+              <li>Priority 24/7 support</li>
+              <li>Ongoing maintenance</li>
+            </ul>
+            <button class="pbtn pbtn-outline">Book a Call</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ TESTIMONIALS ══ -->
+    <section class="testi">
+      <div class="testi-head">
+        <div class="s-label">Client Love</div>
+        <h2 class="s-title">
+          Founders Who <span class="g">Feel the Pulse</span>
+        </h2>
+        <p class="s-sub">
+          Real words from real founders. No fluff, no cherry-picking.
+        </p>
+      </div>
+      <div class="testi-grid">
+        <div class="t-card">
+          <div class="t-stars">★★★★★</div>
+          <p class="t-quote">
+            "CorePulse turned our rough idea into a polished SaaS in 8 weeks.
+            The team is sharp, fast, and genuinely cares about our product."
+          </p>
+          <div class="t-author">
+            <div class="t-av av1">A</div>
+            <div>
+              <div class="t-name">Aisha Rahman</div>
+              <div class="t-role">CEO, DataVault AI</div>
+            </div>
+          </div>
+        </div>
+        <div class="t-card">
+          <div class="t-stars">★★★★★</div>
+          <p class="t-quote">
+            "Our app hit 10k users in the first month. The UX was so intuitive
+            users didn't even need a tutorial. That's the CorePulse difference."
+          </p>
+          <div class="t-author">
+            <div class="t-av av2">M</div>
+            <div>
+              <div class="t-name">Marcus Chen</div>
+              <div class="t-role">Founder, GreenPath</div>
+            </div>
+          </div>
+        </div>
+        <div class="t-card">
+          <div class="t-stars">★★★★★</div>
+          <p class="t-quote">
+            "The brand identity is something we are incredibly proud of. It
+            perfectly captures our vision and converts visitors into buyers."
+          </p>
+          <div class="t-author">
+            <div class="t-av av3">S</div>
+            <div>
+              <div class="t-name">Sofia Ortega</div>
+              <div class="t-role">Co-Founder, Lumé</div>
+            </div>
+          </div>
+        </div>
+        <div class="t-card">
+          <div class="t-stars">★★★★★</div>
+          <p class="t-quote">
+            "We'd been burned by agencies before. CorePulse was completely
+            different — transparent, on-time, and the code quality was
+            exceptional."
+          </p>
+          <div class="t-author">
+            <div class="t-av av4">R</div>
+            <div>
+              <div class="t-name">Ravi Patel</div>
+              <div class="t-role">CTO, Vaultify</div>
+            </div>
+          </div>
+        </div>
+        <div class="t-card">
+          <div class="t-stars">★★★★★</div>
+          <p class="t-quote">
+            "From discovery call to final delivery, every step was professional.
+            They just get it. Highest recommendation I can possibly give."
+          </p>
+          <div class="t-author">
+            <div class="t-av av5">J</div>
+            <div>
+              <div class="t-name">Jenna Williams</div>
+              <div class="t-role">Founder, MediLink</div>
+            </div>
+          </div>
+        </div>
+        <div class="t-card">
+          <div class="t-stars">★★★★★</div>
+          <p class="t-quote">
+            "Our website converted 3x better in the very first week. The
+            attention to detail in every interaction is unlike anything I've
+            seen."
+          </p>
+          <div class="t-author">
+            <div class="t-av av6">D</div>
+            <div>
+              <div class="t-name">Daniel Okafor</div>
+              <div class="t-role">CMO, IgniteSaaS</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ BRAND IDENTITY ══ -->
+    <section class="brand">
+      <div class="brand-inner">
+        <div class="brand-head">
+          <div class="s-label">Brand Identity</div>
+          <h2 class="s-title">
+            The CorePulse <span class="g">Brand System</span>
+          </h2>
+          <p class="s-sub">
+            Warm. Bold. Energetic. A visual identity built to be felt before
+            it's understood.
+          </p>
+        </div>
+        <div class="brand-grid">
+          <!-- COLOR PALETTE -->
+          <div class="brand-card">
+            <div class="bcard-title">Color Palette</div>
+            <div class="pal-grid">
+              <div class="pal-swatch">
+                <div class="pal-color" style="background: #ff5c2b"></div>
+                <div class="pal-hex">#FF5C2B</div>
+                <div class="pal-name">Pulse</div>
+              </div>
+              <div class="pal-swatch">
+                <div class="pal-color" style="background: #ff8c42"></div>
+                <div class="pal-hex">#FF8C42</div>
+                <div class="pal-name">Fire</div>
+              </div>
+              <div class="pal-swatch">
+                <div class="pal-color" style="background: #ffc94a"></div>
+                <div class="pal-hex">#FFC94A</div>
+                <div class="pal-name">Gold</div>
+              </div>
+              <div class="pal-swatch">
+                <div
+                  class="pal-color"
+                  style="background: #0f0c0a; border: 1px solid #3d3830"
+                ></div>
+                <div class="pal-hex">#0F0C0A</div>
+                <div class="pal-name">Core Dark</div>
+              </div>
+              <div class="pal-swatch">
+                <div
+                  class="pal-color"
+                  style="background: #f5f0eb; border: 1px solid #3d3830"
+                ></div>
+                <div class="pal-hex">#F5F0EB</div>
+                <div class="pal-name">Cream</div>
+              </div>
+            </div>
+            <div
+              style="
+                margin-top: 24px;
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+              "
+            >
+              <div
+                style="
+                  display: flex;
+                  gap: 10px;
+                  align-items: center;
+                  font-size: 13px;
+                "
+              >
+                <span style="color: #ff5c2b; font-size: 18px">●</span
+                ><span style="color: var(--warm)"
+                  >Pulse Orange — Primary Brand</span
+                >
+              </div>
+              <div
+                style="
+                  display: flex;
+                  gap: 10px;
+                  align-items: center;
+                  font-size: 13px;
+                "
+              >
+                <span style="color: #ff8c42; font-size: 18px">●</span
+                ><span style="color: var(--warm)">Fire — Secondary Accent</span>
+              </div>
+              <div
+                style="
+                  display: flex;
+                  gap: 10px;
+                  align-items: center;
+                  font-size: 13px;
+                "
+              >
+                <span style="color: #ffc94a; font-size: 18px">●</span
+                ><span style="color: var(--warm)">Gold — Highlight & CTA</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- TYPOGRAPHY -->
+          <div class="brand-card">
+            <div class="bcard-title">Typography</div>
+            <div class="type-display">Core<br />Pulse</div>
+            <div class="type-meta">Barlow Condensed 900 — Display</div>
+            <div
+              style="
+                margin-top: 20px;
+                padding-top: 20px;
+                border-top: 1px solid var(--faint);
+              "
+            >
+              <p class="type-body-sample">
+                We design and build digital products that drive growth — fast,
+                focused, and built to last.
+              </p>
+              <div class="type-meta" style="margin-top: 10px">
+                Barlow 300 — Body & UI Text
+              </div>
+            </div>
+            <div
+              style="
+                margin-top: 20px;
+                padding-top: 20px;
+                border-top: 1px solid var(--faint);
+              "
+            >
+              <p
+                style="
+                  font-family: &quot;Barlow Condensed&quot;, sans-serif;
+                  font-weight: 800;
+                  font-size: 18px;
+                  text-transform: uppercase;
+                  letter-spacing: 3px;
+                  color: var(--pulse);
+                "
+              >
+                Studio
+              </p>
+              <div class="type-meta" style="margin-top: 6px">
+                Barlow Condensed 800 — Labels & Nav
+              </div>
+            </div>
+          </div>
+
+          <!-- LOGO VARIANTS -->
+          <div class="brand-card">
+            <div class="bcard-title">Logo Variants</div>
+            <div class="lv-stack">
+              <!-- Dark -->
+              <div class="lv-row lv-dark">
+                <svg width="32" height="37" viewBox="0 0 48 56" fill="none">
+                  <defs>
+                    <linearGradient id="lv1g" x1="0" y1="0" x2="1" y2="1">
+                      <stop stop-color="#FF5C2B" />
+                      <stop offset="1" stop-color="#FFC94A" />
+                    </linearGradient>
+                    <filter id="lv1f">
+                      <feGaussianBlur stdDeviation="1" result="b" />
+                      <feMerge>
+                        <feMergeNode in="b" />
+                        <feMergeNode in="SourceGraphic" />
+                      </feMerge>
+                    </filter>
+                  </defs>
+                  <path
+                    d="M24 2 L46 14 L46 42 L24 54 L2 42 L2 14 Z"
+                    fill="#1C1815"
+                    stroke="url(#lv1g)"
+                    stroke-width="1.5"
+                    stroke-opacity=".5"
+                  />
+                  <line
+                    x1="4"
+                    y1="28"
+                    x2="12"
+                    y2="28"
+                    stroke="url(#lv1g)"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                  />
+                  <polyline
+                    points="12,28 16,28 19,18 22,38 25,28 28,28"
+                    stroke="url(#lv1g)"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    fill="none"
+                  />
+                  <polyline
+                    points="28,28 31,28 33,22 35,34 37,28 41,28"
+                    stroke="url(#lv1g)"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    fill="none"
+                    opacity=".7"
+                  />
+                  <line
+                    x1="41"
+                    y1="28"
+                    x2="44"
+                    y2="28"
+                    stroke="url(#lv1g)"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                    opacity=".45"
+                  />
+                  <circle cx="24" cy="28" r="3" fill="#FFC94A" />
+                </svg>
+                <div class="lv-wm lv-dark">
+                  <span class="lv-wm-top">CorePulse</span
+                  ><span class="lv-wm-bot">Studio</span>
+                </div>
+              </div>
+              <!-- Light -->
+              <div class="lv-row lv-light">
+                <svg width="32" height="37" viewBox="0 0 48 56" fill="none">
+                  <defs>
+                    <linearGradient id="lv2g" x1="0" y1="0" x2="1" y2="1">
+                      <stop stop-color="#CC3A16" />
+                      <stop offset="1" stop-color="#E6A030" />
+                    </linearGradient>
+                  </defs>
+                  <path
+                    d="M24 2 L46 14 L46 42 L24 54 L2 42 L2 14 Z"
+                    fill="#E8E0D8"
+                    stroke="url(#lv2g)"
+                    stroke-width="1.5"
+                    stroke-opacity=".6"
+                  />
+                  <line
+                    x1="4"
+                    y1="28"
+                    x2="12"
+                    y2="28"
+                    stroke="url(#lv2g)"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                  />
+                  <polyline
+                    points="12,28 16,28 19,18 22,38 25,28 28,28"
+                    stroke="url(#lv2g)"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    fill="none"
+                  />
+                  <polyline
+                    points="28,28 31,28 33,22 35,34 37,28 41,28"
+                    stroke="url(#lv2g)"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    fill="none"
+                    opacity=".7"
+                  />
+                  <line
+                    x1="41"
+                    y1="28"
+                    x2="44"
+                    y2="28"
+                    stroke="url(#lv2g)"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                    opacity=".45"
+                  />
+                  <circle cx="24" cy="28" r="3" fill="#E6A030" />
+                </svg>
+                <div class="lv-wm lv-light">
+                  <span class="lv-wm-top">CorePulse</span
+                  ><span class="lv-wm-bot">Studio</span>
+                </div>
+              </div>
+              <!-- Gradient -->
+              <div class="lv-row lv-pulse">
+                <svg width="32" height="37" viewBox="0 0 48 56" fill="none">
+                  <path
+                    d="M24 2 L46 14 L46 42 L24 54 L2 42 L2 14 Z"
+                    fill="rgba(0,0,0,0.15)"
+                    stroke="rgba(15,12,10,0.3)"
+                    stroke-width="1.5"
+                  />
+                  <line
+                    x1="4"
+                    y1="28"
+                    x2="12"
+                    y2="28"
+                    stroke="#0F0C0A"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                  />
+                  <polyline
+                    points="12,28 16,28 19,18 22,38 25,28 28,28"
+                    stroke="#0F0C0A"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    fill="none"
+                  />
+                  <polyline
+                    points="28,28 31,28 33,22 35,34 37,28 41,28"
+                    stroke="#0F0C0A"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    fill="none"
+                    opacity=".6"
+                  />
+                  <line
+                    x1="41"
+                    y1="28"
+                    x2="44"
+                    y2="28"
+                    stroke="#0F0C0A"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                    opacity=".35"
+                  />
+                  <circle cx="24" cy="28" r="3" fill="rgba(15,12,10,0.6)" />
+                </svg>
+                <div class="lv-wm lv-pulse">
+                  <span class="lv-wm-top">CorePulse</span
+                  ><span class="lv-wm-bot">Studio</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ FAQ ══ -->
+    <section class="faq">
+      <div class="faq-head">
+        <div class="s-label">FAQ</div>
+        <h2 class="s-title">Got <span class="g">Questions?</span></h2>
+        <p class="s-sub">
+          Everything you want to know before we get to work together.
+        </p>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item open">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            <span>How long does a typical project take?</span>
+            <div class="faq-icon">▼</div>
+          </div>
+          <div class="faq-body" style="max-height: 200px">
+            <div class="faq-body-inner">
+              It depends on scope. A landing page takes 2–3 weeks. A full SaaS
+              MVP typically takes 6–10 weeks. A complex mobile app with a
+              backend can take 10–14 weeks. We always give you a realistic,
+              honest timeline before any work begins.
+            </div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            <span>Do you work with early-stage startups?</span>
+            <div class="faq-icon">▼</div>
+          </div>
+          <div class="faq-body">
+            <div class="faq-body-inner">
+              Absolutely. Many of our best projects started with just an idea.
+              We help you validate, prioritise, and build only what matters for
+              your first users. We've taken founders from a napkin sketch to a
+              funded product.
+            </div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            <span>Will I own the source code and designs?</span>
+            <div class="faq-icon">▼</div>
+          </div>
+          <div class="faq-body">
+            <div class="faq-body-inner">
+              Yes — 100%. Once the project is paid in full, all source code,
+              design files, and assets belong entirely to you. We hand over
+              everything via a private GitHub repo and Figma workspace.
+            </div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            <span>What happens after launch?</span>
+            <div class="faq-icon">▼</div>
+          </div>
+          <div class="faq-body">
+            <div class="faq-body-inner">
+              All packages include a post-launch support period (30–90 days).
+              After that, many clients move to a monthly retainer for ongoing
+              development, new features, and maintenance. We never disappear
+              after delivery.
+            </div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            <span>Can you work with our existing codebase?</span>
+            <div class="faq-icon">▼</div>
+          </div>
+          <div class="faq-body">
+            <div class="faq-body-inner">
+              Yes. We frequently join existing projects to add features, fix
+              technical debt, or revamp the UI. We start with a thorough code
+              audit and give you an honest, detailed assessment before
+              committing to anything.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ CTA ══ -->
+    <section class="cta-section">
+      <div class="cta-inner">
+        <div class="s-label">Ready to Build?</div>
+        <h2 class="s-title">
+          Let's Give Your<br /><span class="g">Product a Pulse.</span>
+        </h2>
+        <p class="s-sub">
+          Tell us your idea. We'll turn it into something the world needs — on
+          time, on budget, built to beat.
+        </p>
+        <div class="cta-btns">
+          <button class="btn-prime">Book a Free Discovery Call →</button>
+          <button class="btn-ghost">hello@corepulsestudio.io</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ FOOTER ══ -->
+    <footer>
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="#" class="logo">
+            <svg width="34" height="40" viewBox="0 0 48 56" fill="none">
+              <defs>
+                <linearGradient id="fg1" x1="0" y1="0" x2="1" y2="1">
+                  <stop stop-color="#FF5C2B" />
+                  <stop offset="1" stop-color="#FFC94A" />
+                </linearGradient>
+                <filter id="fgf">
+                  <feGaussianBlur stdDeviation="1" result="b" />
+                  <feMerge>
+                    <feMergeNode in="b" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+              </defs>
+              <path
+                d="M24 2 L46 14 L46 42 L24 54 L2 42 L2 14 Z"
+                fill="#1C1815"
+                stroke="url(#fg1)"
+                stroke-width="1.5"
+                stroke-opacity=".5"
+              />
+              <line
+                x1="4"
+                y1="28"
+                x2="12"
+                y2="28"
+                stroke="url(#fg1)"
+                stroke-width="2.5"
+                stroke-linecap="round"
+                filter="url(#fgf)"
+              />
+              <polyline
+                points="12,28 16,28 19,18 22,38 25,28 28,28"
+                stroke="url(#fg1)"
+                stroke-width="2.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                fill="none"
+                filter="url(#fgf)"
+              />
+              <polyline
+                points="28,28 31,28 33,22 35,34 37,28 41,28"
+                stroke="url(#fg1)"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                fill="none"
+                filter="url(#fgf)"
+                opacity=".7"
+              />
+              <line
+                x1="41"
+                y1="28"
+                x2="44"
+                y2="28"
+                stroke="url(#fg1)"
+                stroke-width="2.5"
+                stroke-linecap="round"
+                filter="url(#fgf)"
+                opacity=".45"
+              />
+              <circle cx="24" cy="28" r="3" fill="#FFC94A" filter="url(#fgf)" />
+            </svg>
+            <div class="logo-wm">
+              <span class="top">CorePulse</span><span class="bot">Studio</span>
+            </div>
+          </a>
+          <p>
+            The studio at the core of your product. SaaS, websites & mobile apps
+            for startups that refuse to be ordinary.
+          </p>
+          <div class="social-row">
+            <a class="soc-ico" href="#">𝕏</a>
+            <a class="soc-ico" href="#">in</a>
+            <a class="soc-ico" href="#">▶</a>
+            <a class="soc-ico" href="#">⬡</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h5>Services</h5>
+          <ul>
+            <li><a href="#">SaaS Development</a></li>
+            <li><a href="#">Website Design</a></li>
+            <li><a href="#">Mobile Apps</a></li>
+            <li><a href="#">UI/UX Design</a></li>
+            <li><a href="#">Brand Identity</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Company</h5>
+          <ul>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Our Work</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Press Kit</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Contact</h5>
+          <ul>
+            <li><a href="#">hello@corepulsestudio.io</a></li>
+            <li><a href="#">Book a Free Call</a></li>
+            <li><a href="#">LinkedIn</a></li>
+            <li><a href="#">Twitter / X</a></li>
+            <li><a href="#">WhatsApp</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 CorePulse Studio. All rights reserved.</p>
+        <div class="footer-avail">
+          <div class="avail-dot"></div>
+          Currently accepting new projects
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      function toggleFaq(btn) {
+        const item = btn.parentElement;
+        const body = item.querySelector(".faq-body");
+        const isOpen = item.classList.contains("open");
+        document.querySelectorAll(".faq-item").forEach((i) => {
+          i.classList.remove("open");
+          i.querySelector(".faq-body").style.maxHeight = "0";
+        });
+        if (!isOpen) {
+          item.classList.add("open");
+          body.style.maxHeight = body.scrollHeight + "px";
+        }
+      }
+      document.querySelectorAll(".faq-item.open").forEach((i) => {
+        i.querySelector(".faq-body").style.maxHeight =
+          i.querySelector(".faq-body").scrollHeight + "px";
+      });
+    </script>
+  </body>
+</html>
