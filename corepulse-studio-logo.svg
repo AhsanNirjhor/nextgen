@@ -1,0 +1,79 @@
+<svg width="520" height="160" viewBox="0 0 520 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Pulse gradient -->
+    <linearGradient id="pg1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FF5C2B"/>
+      <stop offset="55%" stop-color="#FF8C42"/>
+      <stop offset="100%" stop-color="#FFC94A"/>
+    </linearGradient>
+    <!-- Wordmark gradient -->
+    <linearGradient id="wg1" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F5F0EB"/>
+      <stop offset="100%" stop-color="#C8BFB5"/>
+    </linearGradient>
+    <!-- Glow filter -->
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="softglow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- ═══════════════════════════════════ -->
+  <!--  LOGO MARK — Hexagonal shield      -->
+  <!-- ═══════════════════════════════════ -->
+
+  <!-- Outer hex background -->
+  <path d="M80 12 L138 44 L138 116 L80 148 L22 116 L22 44 Z"
+        fill="#1A1410" stroke="url(#pg1)" stroke-width="2" stroke-opacity="0.5"/>
+
+  <!-- Inner hex glow ring -->
+  <path d="M80 24 L128 52 L128 108 L80 136 L32 108 L32 52 Z"
+        fill="none" stroke="url(#pg1)" stroke-width="1" stroke-opacity="0.2"/>
+
+  <!-- PULSE WAVEFORM inside hex -->
+  <!-- Flat left -->
+  <line x1="34" y1="80" x2="48" y2="80" stroke="url(#pg1)" stroke-width="3.5" stroke-linecap="round" filter="url(#glow)"/>
+  <!-- Up spike -->
+  <polyline points="48,80 56,80 62,50 68,110 74,80 80,80"
+            stroke="url(#pg1)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none" filter="url(#glow)"/>
+  <!-- Secondary smaller bump -->
+  <polyline points="80,80 86,80 90,64 94,96 98,80 106,80"
+            stroke="url(#pg1)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" filter="url(#glow)" opacity="0.75"/>
+  <!-- Flat right -->
+  <line x1="106" y1="80" x2="126" y2="80" stroke="url(#pg1)" stroke-width="3.5" stroke-linecap="round" filter="url(#glow)" opacity="0.5"/>
+
+  <!-- Center dot accent -->
+  <circle cx="80" cy="80" r="4" fill="#FFC94A" filter="url(#softglow)"/>
+
+  <!-- ═══════════════════════════════════ -->
+  <!--  WORDMARK                          -->
+  <!-- ═══════════════════════════════════ -->
+
+  <!-- "CorePulse" -->
+  <text x="158" y="88"
+    font-family="'Barlow', 'Arial Black', sans-serif"
+    font-weight="800"
+    font-size="54"
+    letter-spacing="-1.5"
+    fill="url(#wg1)">CorePulse</text>
+
+  <!-- "STUDIO" smaller, tracked, accent-colored -->
+  <text x="162" y="122"
+    font-family="'Barlow', 'Arial Black', sans-serif"
+    font-weight="600"
+    font-size="19"
+    letter-spacing="10"
+    fill="url(#pg1)">STUDIO</text>
+
+  <!-- Underline accent -->
+  <line x1="162" y1="132" x2="505" y2="132"
+        stroke="url(#pg1)" stroke-width="1.5" stroke-opacity="0.3"/>
+
+  <!-- Heartbeat dot at end -->
+  <circle cx="512" cy="132" r="3" fill="#FF5C2B" filter="url(#glow)"/>
+
+</svg>
