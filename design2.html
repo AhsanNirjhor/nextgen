@@ -1,0 +1,2930 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NexGen Studio — Build the Future</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Epilogue:ital,wght@0,300;0,400;0,500;1,300&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* ══════════════════════════════════
+   NEW COLOR SCHEME:
+   Deep navy-black base
+   Electric cyan-teal primary
+   Royal blue secondary
+   Soft lavender accent
+   Warm amber highlight
+══════════════════════════════════ */
+      :root {
+        --bg: #070810;
+        --bg2: #0c0d1a;
+        --surface: #111226;
+        --surface2: #181930;
+        --border: rgba(91, 141, 255, 0.12);
+        --border2: rgba(91, 141, 255, 0.22);
+
+        --cyan: #3bffd8;
+        --blue: #5b8dff;
+        --violet: #a855f7;
+        --amber: #ffb547;
+        --text: #e8e6ff;
+        --muted: #7b7da8;
+        --faint: #3a3c5a;
+
+        --glow-c: rgba(59, 255, 216, 0.15);
+        --glow-b: rgba(91, 141, 255, 0.15);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: "Epilogue", sans-serif;
+        font-size: 16px;
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+
+      /* Grain overlay */
+      body::after {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+        pointer-events: none;
+        z-index: 999;
+        opacity: 0.4;
+      }
+
+      /* ── GRID BACKGROUND ── */
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background-image: linear-gradient(
+            rgba(91, 141, 255, 0.04) 1px,
+            transparent 1px
+          ),
+          linear-gradient(90deg, rgba(91, 141, 255, 0.04) 1px, transparent 1px);
+        background-size: 60px 60px;
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      /* ── BLOBS ── */
+      .blob {
+        position: fixed;
+        border-radius: 50%;
+        filter: blur(110px);
+        pointer-events: none;
+        z-index: 0;
+      }
+      .b1 {
+        width: 600px;
+        height: 600px;
+        background: var(--glow-b);
+        top: -200px;
+        left: -200px;
+        animation: bd 14s ease-in-out infinite alternate;
+      }
+      .b2 {
+        width: 500px;
+        height: 500px;
+        background: var(--glow-c);
+        bottom: -150px;
+        right: -150px;
+        animation: bd 10s ease-in-out infinite alternate-reverse;
+      }
+      .b3 {
+        width: 350px;
+        height: 350px;
+        background: rgba(168, 85, 247, 0.08);
+        top: 45%;
+        left: 45%;
+        animation: bd 18s ease-in-out infinite alternate;
+      }
+      @keyframes bd {
+        from {
+          transform: translate(0, 0) scale(1);
+        }
+        to {
+          transform: translate(40px, 25px) scale(1.1);
+        }
+      }
+
+      /* ══════════ NAV ══════════ */
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 200;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 64px;
+        height: 72px;
+        backdrop-filter: blur(20px) saturate(1.5);
+        background: rgba(7, 8, 16, 0.7);
+        border-bottom: 1px solid var(--border);
+        animation: fadeD 0.7s ease both;
+      }
+      @keyframes fadeD {
+        from {
+          opacity: 0;
+          transform: translateY(-14px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        text-decoration: none;
+      }
+      .logo-icon {
+        width: 38px;
+        height: 38px;
+        flex-shrink: 0;
+      }
+      .logo-wordmark {
+        font-family: "Syne", sans-serif;
+        font-weight: 800;
+        font-size: 19px;
+        letter-spacing: -0.5px;
+        color: var(--text);
+      }
+      .logo-wordmark em {
+        font-style: normal;
+        background: linear-gradient(135deg, var(--cyan), var(--blue));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 34px;
+        list-style: none;
+      }
+      .nav-links a {
+        color: var(--muted);
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 500;
+        transition: color 0.2s;
+        letter-spacing: 0.2px;
+      }
+      .nav-links a:hover {
+        color: var(--text);
+      }
+
+      .nav-right {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .nav-pill {
+        font-size: 12px;
+        font-weight: 600;
+        padding: 6px 16px;
+        border: 1px solid var(--border2);
+        border-radius: 100px;
+        color: var(--muted);
+        background: transparent;
+        cursor: pointer;
+        transition: all 0.2s;
+        letter-spacing: 0.3px;
+      }
+      .nav-pill:hover {
+        color: var(--cyan);
+        border-color: rgba(59, 255, 216, 0.4);
+      }
+      .nav-cta {
+        background: linear-gradient(135deg, var(--cyan), var(--blue));
+        color: #070810;
+        border: none;
+        padding: 10px 24px;
+        border-radius: 10px;
+        font-family: "Syne", sans-serif;
+        font-weight: 700;
+        font-size: 13px;
+        cursor: pointer;
+        transition: all 0.25s;
+        letter-spacing: 0.3px;
+      }
+      .nav-cta:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 8px 28px rgba(59, 255, 216, 0.35);
+      }
+
+      /* ══════════ HERO ══════════ */
+      .hero {
+        position: relative;
+        z-index: 2;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 120px 40px 80px;
+        overflow: hidden;
+      }
+
+      /* Radial spotlight */
+      .hero::before {
+        content: "";
+        position: absolute;
+        width: 900px;
+        height: 900px;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(91, 141, 255, 0.09) 0%,
+          transparent 70%
+        );
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -55%);
+        pointer-events: none;
+      }
+
+      .hero-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        background: rgba(59, 255, 216, 0.06);
+        border: 1px solid rgba(59, 255, 216, 0.2);
+        border-radius: 100px;
+        padding: 8px 20px;
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--cyan);
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 36px;
+        animation: up 0.8s 0.1s ease both;
+      }
+      .hero-eyebrow span {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--cyan);
+        box-shadow: 0 0 8px var(--cyan);
+        animation: pulse 2s infinite;
+      }
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.35;
+        }
+      }
+
+      .hero-h1 {
+        font-family: "Syne", sans-serif;
+        font-size: clamp(52px, 8.5vw, 100px);
+        font-weight: 800;
+        line-height: 0.95;
+        letter-spacing: -3.5px;
+        margin-bottom: 30px;
+        animation: up 0.8s 0.25s ease both;
+      }
+      .hero-h1 .line-g {
+        display: block;
+        background: linear-gradient(
+          120deg,
+          var(--cyan) 0%,
+          var(--blue) 45%,
+          var(--violet) 100%
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      .hero-h1 .line-w {
+        display: block;
+      }
+
+      .hero-p {
+        max-width: 520px;
+        font-size: 18px;
+        color: var(--muted);
+        font-weight: 300;
+        line-height: 1.75;
+        margin-bottom: 48px;
+        animation: up 0.8s 0.4s ease both;
+      }
+
+      .hero-actions {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+        justify-content: center;
+        animation: up 0.8s 0.55s ease both;
+      }
+
+      .btn-prime {
+        background: linear-gradient(135deg, var(--cyan), var(--blue));
+        color: #070810;
+        border: none;
+        padding: 16px 38px;
+        border-radius: 12px;
+        font-family: "Syne", sans-serif;
+        font-weight: 700;
+        font-size: 15px;
+        cursor: pointer;
+        transition: all 0.25s;
+      }
+      .btn-prime:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 14px 40px rgba(59, 255, 216, 0.4);
+      }
+
+      .btn-ghost {
+        background: transparent;
+        border: 1px solid var(--border2);
+        color: var(--text);
+        padding: 16px 38px;
+        border-radius: 12px;
+        font-family: "Syne", sans-serif;
+        font-weight: 600;
+        font-size: 15px;
+        cursor: pointer;
+        transition: all 0.25s;
+        backdrop-filter: blur(8px);
+      }
+      .btn-ghost:hover {
+        border-color: rgba(91, 141, 255, 0.5);
+        background: rgba(91, 141, 255, 0.06);
+      }
+
+      /* HERO METRICS */
+      .hero-metrics {
+        display: flex;
+        gap: 56px;
+        margin-top: 80px;
+        animation: up 0.8s 0.7s ease both;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .metric {
+        text-align: center;
+      }
+      .metric-val {
+        font-family: "Syne", sans-serif;
+        font-size: 36px;
+        font-weight: 800;
+        background: linear-gradient(135deg, var(--text), var(--cyan));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        line-height: 1;
+      }
+      .metric-lbl {
+        font-size: 12px;
+        color: var(--muted);
+        margin-top: 6px;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+      }
+
+      /* SCROLL INDICATOR */
+      .scroll-ind {
+        margin-top: 64px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        font-size: 11px;
+        color: var(--faint);
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        animation: up 0.8s 0.85s ease both;
+      }
+      .scroll-line {
+        width: 1px;
+        height: 40px;
+        background: linear-gradient(to bottom, var(--blue), transparent);
+        animation: scrollLine 2s ease-in-out infinite;
+      }
+      @keyframes scrollLine {
+        0%,
+        100% {
+          opacity: 0.4;
+          transform: scaleY(1);
+        }
+        50% {
+          opacity: 1;
+          transform: scaleY(1.2);
+        }
+      }
+
+      @keyframes up {
+        from {
+          opacity: 0;
+          transform: translateY(28px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      /* ══════════ TICKER ══════════ */
+      .ticker {
+        position: relative;
+        z-index: 2;
+        overflow: hidden;
+        padding: 28px 0;
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+        background: var(--bg2);
+      }
+      .ticker-inner {
+        display: flex;
+        gap: 0;
+        width: max-content;
+        animation: tick 28s linear infinite;
+      }
+      .ticker-item {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 0 36px;
+        font-family: "Syne", sans-serif;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--faint);
+        letter-spacing: 2.5px;
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+      .ticker-sep {
+        color: var(--blue);
+        font-size: 8px;
+      }
+      @keyframes tick {
+        from {
+          transform: translateX(0);
+        }
+        to {
+          transform: translateX(-50%);
+        }
+      }
+
+      /* ══════════ SECTION COMMONS ══════════ */
+      .s-label {
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--cyan);
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        margin-bottom: 14px;
+      }
+      .s-title {
+        font-family: "Syne", sans-serif;
+        font-size: clamp(34px, 4vw, 54px);
+        font-weight: 800;
+        line-height: 1.05;
+        letter-spacing: -1.5px;
+        margin-bottom: 18px;
+      }
+      .s-sub {
+        color: var(--muted);
+        font-size: 17px;
+        max-width: 460px;
+        font-weight: 300;
+        line-height: 1.75;
+      }
+
+      /* ══════════ SERVICES ══════════ */
+      .services {
+        position: relative;
+        z-index: 2;
+        padding: 130px 64px;
+        max-width: 1280px;
+        margin: 0 auto;
+      }
+      .services-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        margin-bottom: 72px;
+        flex-wrap: wrap;
+        gap: 32px;
+      }
+      .svc-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+      .svc-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 22px;
+        padding: 42px 36px;
+        transition: all 0.35s;
+        position: relative;
+        overflow: hidden;
+        cursor: default;
+      }
+      .svc-card::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          circle at top right,
+          rgba(59, 255, 216, 0.05),
+          transparent 65%
+        );
+        opacity: 0;
+        transition: opacity 0.35s;
+      }
+      .svc-card:hover {
+        transform: translateY(-5px);
+        border-color: var(--border2);
+        box-shadow: 0 30px 70px rgba(0, 0, 0, 0.5);
+      }
+      .svc-card:hover::after {
+        opacity: 1;
+      }
+
+      .svc-num {
+        font-family: "Syne", sans-serif;
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--faint);
+        letter-spacing: 2px;
+        margin-bottom: 24px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .svc-num::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: var(--border);
+      }
+
+      .svc-icon {
+        font-size: 32px;
+        margin-bottom: 20px;
+      }
+
+      .svc-card h3 {
+        font-family: "Syne", sans-serif;
+        font-size: 19px;
+        font-weight: 700;
+        margin-bottom: 12px;
+        letter-spacing: -0.3px;
+      }
+      .svc-card p {
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.75;
+        font-weight: 300;
+      }
+
+      .svc-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: 24px;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--cyan);
+        text-decoration: none;
+        transition: gap 0.2s;
+        letter-spacing: 0.3px;
+      }
+      .svc-link:hover {
+        gap: 10px;
+      }
+
+      /* ══════════ WHY US ══════════ */
+      .why {
+        position: relative;
+        z-index: 2;
+        background: var(--bg2);
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+        padding: 130px 64px;
+      }
+      .why-inner {
+        max-width: 1280px;
+        margin: 0 auto;
+      }
+      .why-layout {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 80px;
+        align-items: center;
+      }
+      .why-left {
+      }
+      .why-right {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+      }
+
+      .why-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 28px 32px;
+        display: flex;
+        gap: 20px;
+        align-items: flex-start;
+        transition: all 0.3s;
+      }
+      .why-card:hover {
+        border-color: var(--border2);
+        transform: translateX(6px);
+      }
+      .why-card-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        flex-shrink: 0;
+      }
+      .ic-cyan {
+        background: rgba(59, 255, 216, 0.1);
+      }
+      .ic-blue {
+        background: rgba(91, 141, 255, 0.1);
+      }
+      .ic-violet {
+        background: rgba(168, 85, 247, 0.1);
+      }
+      .ic-amber {
+        background: rgba(255, 181, 71, 0.1);
+      }
+      .why-card h4 {
+        font-family: "Syne", sans-serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin-bottom: 6px;
+      }
+      .why-card p {
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.65;
+        font-weight: 300;
+      }
+
+      /* Big number accent */
+      .big-stat {
+        margin-top: 48px;
+        padding: 36px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 22px;
+        display: flex;
+        gap: 32px;
+        flex-wrap: wrap;
+      }
+      .bs-item {
+        flex: 1;
+        min-width: 100px;
+      }
+      .bs-val {
+        font-family: "Syne", sans-serif;
+        font-size: 40px;
+        font-weight: 800;
+        background: linear-gradient(135deg, var(--cyan), var(--blue));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      .bs-lbl {
+        color: var(--muted);
+        font-size: 13px;
+        margin-top: 4px;
+      }
+
+      /* ══════════ PROCESS ══════════ */
+      .process {
+        position: relative;
+        z-index: 2;
+        padding: 130px 64px;
+        max-width: 1280px;
+        margin: 0 auto;
+      }
+      .process-head {
+        text-align: center;
+        margin-bottom: 80px;
+      }
+      .process-head .s-sub {
+        margin: 0 auto;
+      }
+      .steps {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 0;
+        position: relative;
+      }
+      .steps-line {
+        position: absolute;
+        top: 52px;
+        left: calc(12%);
+        right: calc(12%);
+        height: 2px;
+        background: linear-gradient(
+          90deg,
+          var(--cyan),
+          var(--blue),
+          var(--violet)
+        );
+        opacity: 0.2;
+      }
+      .step {
+        text-align: center;
+        padding: 0 20px;
+        position: relative;
+        z-index: 1;
+      }
+      .step-circle {
+        width: 104px;
+        height: 104px;
+        border-radius: 50%;
+        background: var(--surface);
+        border: 2px solid var(--border);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 28px;
+        transition: all 0.35s;
+        position: relative;
+      }
+      .step-circle::before {
+        content: "";
+        position: absolute;
+        inset: -1px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--cyan), var(--violet));
+        z-index: -1;
+        opacity: 0;
+        transition: opacity 0.35s;
+      }
+      .step:hover .step-circle {
+        box-shadow: 0 0 40px rgba(59, 255, 216, 0.25);
+      }
+      .step:hover .step-circle::before {
+        opacity: 0.6;
+      }
+      .step-n {
+        font-family: "Syne", sans-serif;
+        font-size: 24px;
+        font-weight: 800;
+        background: linear-gradient(135deg, var(--cyan), var(--blue));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        line-height: 1;
+      }
+      .step-emoji {
+        font-size: 20px;
+        margin-top: 2px;
+      }
+      .step h4 {
+        font-family: "Syne", sans-serif;
+        font-size: 17px;
+        font-weight: 700;
+        margin-bottom: 10px;
+      }
+      .step p {
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.65;
+        font-weight: 300;
+      }
+
+      /* ══════════ TECH STACK ══════════ */
+      .stack {
+        position: relative;
+        z-index: 2;
+        background: var(--bg2);
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+        padding: 100px 64px;
+      }
+      .stack-inner {
+        max-width: 1280px;
+        margin: 0 auto;
+      }
+      .stack-head {
+        text-align: center;
+        margin-bottom: 64px;
+      }
+      .stack-grid {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 14px;
+      }
+      .stack-tile {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 24px 16px;
+        text-align: center;
+        transition: all 0.3s;
+        cursor: default;
+      }
+      .stack-tile:hover {
+        border-color: var(--border2);
+        transform: translateY(-4px);
+        background: var(--surface2);
+      }
+      .stack-tile .st-icon {
+        font-size: 28px;
+        margin-bottom: 10px;
+      }
+      .stack-tile .st-name {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--muted);
+        letter-spacing: 0.5px;
+      }
+
+      /* ══════════ PRICING ══════════ */
+      .pricing {
+        position: relative;
+        z-index: 2;
+        padding: 130px 64px;
+        max-width: 1280px;
+        margin: 0 auto;
+      }
+      .pricing-head {
+        text-align: center;
+        margin-bottom: 72px;
+      }
+      .pricing-head .s-sub {
+        margin: 0 auto;
+      }
+      .pricing-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+
+      .price-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 24px;
+        padding: 44px 40px;
+        transition: all 0.35s;
+        position: relative;
+        overflow: hidden;
+      }
+      .price-card.featured {
+        background: linear-gradient(160deg, var(--surface2), var(--surface));
+        border-color: rgba(59, 255, 216, 0.3);
+        box-shadow: 0 0 80px rgba(59, 255, 216, 0.08);
+      }
+      .price-card.featured::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          ellipse at top,
+          rgba(59, 255, 216, 0.06),
+          transparent 65%
+        );
+      }
+      .price-badge {
+        display: inline-block;
+        margin-bottom: 20px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        padding: 5px 14px;
+        border-radius: 100px;
+        background: linear-gradient(135deg, var(--cyan), var(--blue));
+        color: #070810;
+      }
+      .price-name {
+        font-family: "Syne", sans-serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 8px;
+      }
+      .price-desc {
+        color: var(--muted);
+        font-size: 14px;
+        font-weight: 300;
+        margin-bottom: 32px;
+        line-height: 1.65;
+      }
+      .price-amount {
+        font-family: "Syne", sans-serif;
+        font-size: 48px;
+        font-weight: 800;
+        letter-spacing: -2px;
+        margin-bottom: 4px;
+        background: linear-gradient(135deg, var(--text), var(--cyan));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      .price-amount sub {
+        font-size: 20px;
+        letter-spacing: 0;
+        font-weight: 600;
+        -webkit-text-fill-color: var(--muted);
+      }
+      .price-period {
+        color: var(--muted);
+        font-size: 13px;
+        margin-bottom: 36px;
+      }
+      .price-features {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        margin-bottom: 40px;
+      }
+      .price-features li {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        font-size: 14px;
+        font-weight: 300;
+        color: var(--muted);
+      }
+      .price-features li::before {
+        content: "✓";
+        color: var(--cyan);
+        font-weight: 700;
+        font-size: 13px;
+        flex-shrink: 0;
+        margin-top: 1px;
+      }
+      .price-btn {
+        width: 100%;
+        padding: 15px;
+        border-radius: 12px;
+        font-family: "Syne", sans-serif;
+        font-weight: 700;
+        font-size: 15px;
+        cursor: pointer;
+        transition: all 0.25s;
+      }
+      .price-btn-outline {
+        background: transparent;
+        border: 1px solid var(--border2);
+        color: var(--text);
+      }
+      .price-btn-outline:hover {
+        border-color: rgba(91, 141, 255, 0.5);
+        background: rgba(91, 141, 255, 0.07);
+      }
+      .price-btn-fill {
+        background: linear-gradient(135deg, var(--cyan), var(--blue));
+        border: none;
+        color: #070810;
+      }
+      .price-btn-fill:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 10px 30px rgba(59, 255, 216, 0.35);
+      }
+
+      /* ══════════ PORTFOLIO ══════════ */
+      .portfolio {
+        position: relative;
+        z-index: 2;
+        background: var(--bg2);
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+        padding: 130px 64px;
+      }
+      .port-inner {
+        max-width: 1280px;
+        margin: 0 auto;
+      }
+      .port-head {
+        margin-bottom: 64px;
+      }
+      .port-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+      .port-card {
+        border-radius: 22px;
+        overflow: hidden;
+        border: 1px solid var(--border);
+        transition: all 0.35s;
+        cursor: pointer;
+        background: var(--surface);
+      }
+      .port-card:hover {
+        transform: translateY(-5px);
+        border-color: var(--border2);
+        box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+      }
+      .port-thumb {
+        height: 220px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 56px;
+        position: relative;
+        overflow: hidden;
+      }
+      .pt-1 {
+        background: linear-gradient(
+          145deg,
+          #0d1533,
+          #1e2d6b,
+          rgba(91, 141, 255, 0.15)
+        );
+      }
+      .pt-2 {
+        background: linear-gradient(
+          145deg,
+          #0d2b20,
+          #0f4a34,
+          rgba(59, 255, 216, 0.12)
+        );
+      }
+      .pt-3 {
+        background: linear-gradient(
+          145deg,
+          #1f0d33,
+          #3d1a6b,
+          rgba(168, 85, 247, 0.15)
+        );
+      }
+      .pt-4 {
+        background: linear-gradient(
+          145deg,
+          #2b1a0d,
+          #4a2e0f,
+          rgba(255, 181, 71, 0.12)
+        );
+      }
+      .pt-5 {
+        background: linear-gradient(
+          145deg,
+          #0d1f2b,
+          #0f3a4a,
+          rgba(91, 141, 255, 0.15)
+        );
+      }
+      .pt-6 {
+        background: linear-gradient(
+          145deg,
+          #2b0d1a,
+          #4a0f2e,
+          rgba(255, 91, 141, 0.15)
+        );
+      }
+      .port-body {
+        padding: 24px 26px;
+      }
+      .port-body h3 {
+        font-family: "Syne", sans-serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin-bottom: 6px;
+      }
+      .port-body p {
+        color: var(--muted);
+        font-size: 13px;
+        margin-bottom: 16px;
+      }
+      .port-tags {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .ptag {
+        font-size: 11px;
+        padding: 4px 10px;
+        background: var(--bg2);
+        border: 1px solid var(--border);
+        border-radius: 100px;
+        color: var(--faint);
+        font-weight: 500;
+      }
+
+      /* ══════════ TESTIMONIALS ══════════ */
+      .testi {
+        position: relative;
+        z-index: 2;
+        padding: 130px 64px;
+        max-width: 1280px;
+        margin: 0 auto;
+      }
+      .testi-head {
+        text-align: center;
+        margin-bottom: 72px;
+      }
+      .testi-head .s-sub {
+        margin: 0 auto;
+      }
+      .testi-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+      .t-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 22px;
+        padding: 38px;
+        transition: all 0.3s;
+      }
+      .t-card:hover {
+        border-color: var(--border2);
+        transform: translateY(-3px);
+      }
+      .t-stars {
+        color: var(--amber);
+        font-size: 14px;
+        letter-spacing: 3px;
+        margin-bottom: 18px;
+      }
+      .t-quote {
+        font-size: 15px;
+        line-height: 1.8;
+        color: var(--muted);
+        font-weight: 300;
+        font-style: italic;
+        margin-bottom: 28px;
+      }
+      .t-author {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .t-av {
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Syne", sans-serif;
+        font-size: 17px;
+        font-weight: 800;
+        flex-shrink: 0;
+      }
+      .av1 {
+        background: rgba(59, 255, 216, 0.12);
+        color: var(--cyan);
+      }
+      .av2 {
+        background: rgba(91, 141, 255, 0.12);
+        color: var(--blue);
+      }
+      .av3 {
+        background: rgba(168, 85, 247, 0.12);
+        color: var(--violet);
+      }
+      .av4 {
+        background: rgba(255, 181, 71, 0.12);
+        color: var(--amber);
+      }
+      .av5 {
+        background: rgba(59, 255, 216, 0.1);
+        color: var(--cyan);
+      }
+      .av6 {
+        background: rgba(91, 141, 255, 0.1);
+        color: var(--blue);
+      }
+      .t-name {
+        font-family: "Syne", sans-serif;
+        font-size: 14px;
+        font-weight: 700;
+      }
+      .t-role {
+        font-size: 12px;
+        color: var(--muted);
+        margin-top: 2px;
+      }
+
+      /* ══════════ FAQ ══════════ */
+      .faq {
+        position: relative;
+        z-index: 2;
+        background: var(--bg2);
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+        padding: 130px 64px;
+      }
+      .faq-inner {
+        max-width: 860px;
+        margin: 0 auto;
+      }
+      .faq-head {
+        text-align: center;
+        margin-bottom: 72px;
+      }
+      .faq-head .s-sub {
+        margin: 0 auto;
+      }
+      .faq-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .faq-item {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        overflow: hidden;
+        transition: border-color 0.2s;
+      }
+      .faq-item.open {
+        border-color: var(--border2);
+      }
+      .faq-q {
+        padding: 24px 28px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        cursor: pointer;
+        gap: 16px;
+      }
+      .faq-q span {
+        font-family: "Syne", sans-serif;
+        font-size: 16px;
+        font-weight: 600;
+        flex: 1;
+      }
+      .faq-chevron {
+        width: 28px;
+        height: 28px;
+        border-radius: 8px;
+        background: var(--surface2);
+        border: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        flex-shrink: 0;
+        transition: all 0.3s;
+        color: var(--muted);
+      }
+      .faq-item.open .faq-chevron {
+        background: rgba(59, 255, 216, 0.1);
+        border-color: rgba(59, 255, 216, 0.3);
+        color: var(--cyan);
+        transform: rotate(180deg);
+      }
+      .faq-a {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.35s ease;
+      }
+      .faq-a-inner {
+        padding: 0 28px 24px;
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 1.75;
+        font-weight: 300;
+      }
+
+      /* ══════════ BRAND IDENTITY ══════════ */
+      .brand {
+        position: relative;
+        z-index: 2;
+        padding: 130px 64px;
+        max-width: 1280px;
+        margin: 0 auto;
+      }
+      .brand-head {
+        text-align: center;
+        margin-bottom: 72px;
+      }
+      .brand-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+      .brand-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 22px;
+        padding: 38px;
+      }
+      .brand-card-title {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 28px;
+      }
+      /* Palette */
+      .palette-row {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .swatch {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+      }
+      .sw-circle {
+        width: 52px;
+        height: 52px;
+        border-radius: 14px;
+      }
+      .sw-label {
+        font-size: 10px;
+        color: var(--muted);
+        font-weight: 500;
+        letter-spacing: 0.5px;
+      }
+      /* Type */
+      .type-h {
+        font-family: "Syne", sans-serif;
+        font-size: 46px;
+        font-weight: 800;
+        letter-spacing: -2px;
+        line-height: 1;
+        background: linear-gradient(135deg, var(--cyan), var(--blue));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      .type-sub {
+        margin-top: 16px;
+        color: var(--muted);
+        font-size: 14px;
+        font-weight: 300;
+        line-height: 1.7;
+      }
+      .type-meta {
+        margin-top: 14px;
+        font-size: 10px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: var(--faint);
+      }
+      /* Logo variants */
+      .lv-list {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .lv {
+        padding: 22px 20px;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .lv-dark-bg {
+        background: var(--bg);
+        border: 1px solid var(--border);
+      }
+      .lv-light-bg {
+        background: #e8e6ff;
+      }
+      .lv-grad-bg {
+        background: linear-gradient(135deg, var(--cyan), var(--blue));
+      }
+      .lv-dark-bg .lv-text {
+        color: var(--text);
+      }
+      .lv-dark-bg .lv-text em {
+        font-style: normal;
+        background: linear-gradient(135deg, var(--cyan), var(--blue));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      .lv-light-bg .lv-text {
+        color: #0c0d1a;
+      }
+      .lv-light-bg .lv-text em {
+        font-style: normal;
+        color: #5b8dff;
+      }
+      .lv-grad-bg .lv-text {
+        color: #070810;
+      }
+      .lv-grad-bg .lv-text em {
+        font-style: normal;
+        color: rgba(7, 8, 16, 0.5);
+      }
+      .lv-text {
+        font-family: "Syne", sans-serif;
+        font-weight: 800;
+        font-size: 17px;
+        letter-spacing: -0.5px;
+      }
+
+      /* ══════════ CTA BANNER ══════════ */
+      .cta-banner {
+        position: relative;
+        z-index: 2;
+        background: var(--bg2);
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+        padding: 120px 64px;
+        text-align: center;
+        overflow: hidden;
+      }
+      .cta-banner::before {
+        content: "";
+        position: absolute;
+        width: 800px;
+        height: 800px;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(59, 255, 216, 0.08),
+          transparent 65%
+        );
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+      }
+      .cta-inner {
+        position: relative;
+        z-index: 2;
+        max-width: 720px;
+        margin: 0 auto;
+      }
+      .cta-banner .s-title {
+        font-size: clamp(38px, 5vw, 68px);
+      }
+      .cta-banner .s-sub {
+        margin: 18px auto 52px;
+      }
+      .cta-banner .s-title .g {
+        background: linear-gradient(
+          120deg,
+          var(--cyan),
+          var(--blue),
+          var(--violet)
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      .cta-btns {
+        display: flex;
+        gap: 14px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      /* ══════════ FOOTER ══════════ */
+      footer {
+        position: relative;
+        z-index: 2;
+        background: var(--surface);
+        border-top: 1px solid var(--border);
+        padding: 72px 64px 40px;
+      }
+      .footer-top {
+        display: grid;
+        grid-template-columns: 1.4fr 1fr 1fr 1fr;
+        gap: 60px;
+        margin-bottom: 64px;
+      }
+      .footer-brand .logo {
+        margin-bottom: 20px;
+      }
+      .footer-brand p {
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.75;
+        font-weight: 300;
+        max-width: 240px;
+      }
+      .footer-brand .social-row {
+        display: flex;
+        gap: 10px;
+        margin-top: 24px;
+      }
+      .social-ico {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        background: var(--surface2);
+        border: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        text-decoration: none;
+        transition: all 0.2s;
+      }
+      .social-ico:hover {
+        border-color: var(--cyan);
+        box-shadow: 0 0 14px rgba(59, 255, 216, 0.2);
+        transform: translateY(-2px);
+      }
+      .footer-col h5 {
+        font-family: "Syne", sans-serif;
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        color: var(--faint);
+        margin-bottom: 22px;
+      }
+      .footer-col ul {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .footer-col a {
+        color: var(--muted);
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 300;
+        transition: color 0.2s;
+      }
+      .footer-col a:hover {
+        color: var(--text);
+      }
+      .footer-bottom {
+        border-top: 1px solid var(--border);
+        padding-top: 28px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 16px;
+      }
+      .footer-bottom p {
+        color: var(--faint);
+        font-size: 13px;
+      }
+      .footer-badge {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12px;
+        color: var(--faint);
+      }
+      .footer-badge span {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--cyan);
+        box-shadow: 0 0 8px var(--cyan);
+        animation: pulse 2s infinite;
+      }
+
+      /* ══════════ RESPONSIVE ══════════ */
+      @media (max-width: 960px) {
+        nav {
+          padding: 0 24px;
+        }
+        .nav-links,
+        .nav-pill {
+          display: none;
+        }
+        .services,
+        .pricing,
+        .portfolio,
+        .testi,
+        .brand,
+        .process,
+        .cta-banner,
+        .faq {
+          padding: 80px 24px;
+        }
+        .why {
+          padding: 80px 24px;
+        }
+        .stack {
+          padding: 80px 24px;
+        }
+        .svc-grid,
+        .pricing-grid,
+        .port-grid,
+        .testi-grid,
+        .brand-grid {
+          grid-template-columns: 1fr;
+        }
+        .why-layout {
+          grid-template-columns: 1fr;
+        }
+        .steps {
+          grid-template-columns: 1fr 1fr;
+          gap: 48px;
+        }
+        .steps-line {
+          display: none;
+        }
+        .stack-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+        .footer-top {
+          grid-template-columns: 1fr 1fr;
+        }
+        footer {
+          padding: 60px 24px 32px;
+        }
+        .hero-metrics {
+          gap: 32px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="blob b3"></div>
+
+    <!-- ══ NAV ══ -->
+    <nav>
+      <a href="#" class="logo">
+        <svg
+          class="logo-icon"
+          width="38"
+          height="38"
+          viewBox="0 0 48 48"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <defs>
+            <linearGradient id="ng1" x1="0" y1="0" x2="1" y2="1">
+              <stop stop-color="#3BFFD8" />
+              <stop offset="1" stop-color="#5B8DFF" />
+            </linearGradient>
+            <linearGradient id="ng2" x1="0" y1="0" x2="1" y2="1">
+              <stop stop-color="#5B8DFF" />
+              <stop offset="1" stop-color="#A855F7" />
+            </linearGradient>
+            <filter id="gf">
+              <feGaussianBlur stdDeviation="1.5" result="b" />
+              <feMerge>
+                <feMergeNode in="b" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+          <!-- BG -->
+          <rect width="48" height="48" rx="13" fill="#111226" />
+          <rect
+            x=".75"
+            y=".75"
+            width="46.5"
+            height="46.5"
+            rx="12.25"
+            stroke="url(#ng1)"
+            stroke-width="1"
+            stroke-opacity=".35"
+          />
+          <!-- N strokes -->
+          <line
+            x1="11"
+            y1="34"
+            x2="11"
+            y2="14"
+            stroke="url(#ng1)"
+            stroke-width="4"
+            stroke-linecap="round"
+            filter="url(#gf)"
+          />
+          <line
+            x1="11"
+            y1="14"
+            x2="25"
+            y2="34"
+            stroke="url(#ng1)"
+            stroke-width="4"
+            stroke-linecap="round"
+            filter="url(#gf)"
+          />
+          <line
+            x1="25"
+            y1="14"
+            x2="25"
+            y2="34"
+            stroke="url(#ng2)"
+            stroke-width="4"
+            stroke-linecap="round"
+            filter="url(#gf)"
+          />
+          <!-- G arc -->
+          <path
+            d="M31 20 A10 10 0 1 1 31 34"
+            stroke="url(#ng1)"
+            stroke-width="3.5"
+            fill="none"
+            stroke-linecap="round"
+            filter="url(#gf)"
+          />
+          <!-- G bar -->
+          <line
+            x1="31"
+            y1="27"
+            x2="41"
+            y2="27"
+            stroke="url(#ng1)"
+            stroke-width="3.5"
+            stroke-linecap="round"
+            filter="url(#gf)"
+          />
+          <!-- Accent dot -->
+          <circle cx="41" cy="20" r="3.5" fill="#A855F7" filter="url(#gf)" />
+        </svg>
+        <span class="logo-wordmark">NexGen <em>Studio</em></span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+      </ul>
+      <div class="nav-right">
+        <button class="nav-pill">Login</button>
+        <button class="nav-cta">Start a Project →</button>
+      </div>
+    </nav>
+
+    <!-- ══ HERO ══ -->
+    <section class="hero">
+      <div class="hero-eyebrow">
+        <span></span>Next Generation Digital Studio
+      </div>
+      <h1 class="hero-h1">
+        <span class="line-w">We Design,</span>
+        <span class="line-g">We Build, We Launch.</span>
+      </h1>
+      <p class="hero-p">
+        SaaS platforms, stunning websites & powerful mobile apps — crafted for
+        startups and scale-ups that refuse to be ordinary.
+      </p>
+      <div class="hero-actions">
+        <button class="btn-prime">Start Your Project →</button>
+        <button class="btn-ghost">View Our Work ↗</button>
+      </div>
+      <div class="hero-metrics">
+        <div class="metric">
+          <div class="metric-val">150+</div>
+          <div class="metric-lbl">Projects Shipped</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">98%</div>
+          <div class="metric-lbl">Client Satisfaction</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">8wk</div>
+          <div class="metric-lbl">Avg. MVP Delivery</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">40+</div>
+          <div class="metric-lbl">Happy Startups</div>
+        </div>
+      </div>
+      <div class="scroll-ind">
+        <div class="scroll-line"></div>
+        Scroll
+      </div>
+    </section>
+
+    <!-- ══ TICKER ══ -->
+    <div class="ticker">
+      <div class="ticker-inner">
+        <div class="ticker-item">
+          SaaS Development <span class="ticker-sep">◆</span>
+        </div>
+        <div class="ticker-item">
+          Web Design <span class="ticker-sep">◆</span>
+        </div>
+        <div class="ticker-item">
+          Mobile Apps <span class="ticker-sep">◆</span>
+        </div>
+        <div class="ticker-item">
+          UI/UX Design <span class="ticker-sep">◆</span>
+        </div>
+        <div class="ticker-item">
+          Brand Identity <span class="ticker-sep">◆</span>
+        </div>
+        <div class="ticker-item">
+          React & Next.js <span class="ticker-sep">◆</span>
+        </div>
+        <div class="ticker-item">
+          iOS & Android <span class="ticker-sep">◆</span>
+        </div>
+        <div class="ticker-item">
+          Product Strategy <span class="ticker-sep">◆</span>
+        </div>
+        <div class="ticker-item">
+          SaaS Development <span class="ticker-sep">◆</span>
+        </div>
+        <div class="ticker-item">
+          Web Design <span class="ticker-sep">◆</span>
+        </div>
+        <div class="ticker-item">
+          Mobile Apps <span class="ticker-sep">◆</span>
+        </div>
+        <div class="ticker-item">
+          UI/UX Design <span class="ticker-sep">◆</span>
+        </div>
+        <div class="ticker-item">
+          Brand Identity <span class="ticker-sep">◆</span>
+        </div>
+        <div class="ticker-item">
+          React & Next.js <span class="ticker-sep">◆</span>
+        </div>
+        <div class="ticker-item">
+          iOS & Android <span class="ticker-sep">◆</span>
+        </div>
+        <div class="ticker-item">
+          Product Strategy <span class="ticker-sep">◆</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ SERVICES ══ -->
+    <section id="services" class="services">
+      <div class="services-head">
+        <div>
+          <div class="s-label">What We Do</div>
+          <h2 class="s-title">Services Built<br />to Scale</h2>
+        </div>
+        <p class="s-sub">
+          Every engagement is end-to-end — strategy, design, engineering, and
+          launch — all under one roof.
+        </p>
+      </div>
+      <div class="svc-grid">
+        <div class="svc-card">
+          <div class="svc-num">01</div>
+          <div class="svc-icon">⚡</div>
+          <h3>SaaS Development</h3>
+          <p>
+            Full-stack SaaS platforms built with modern architecture. Auth,
+            billing, dashboards, APIs — from MVP to enterprise.
+          </p>
+          <a href="#" class="svc-link">Learn more →</a>
+        </div>
+        <div class="svc-card">
+          <div class="svc-num">02</div>
+          <div class="svc-icon">🌐</div>
+          <h3>Website Design & Dev</h3>
+          <p>
+            High-converting marketing sites and web apps. Blazing-fast,
+            beautifully designed, SEO-optimised from day one.
+          </p>
+          <a href="#" class="svc-link">Learn more →</a>
+        </div>
+        <div class="svc-card">
+          <div class="svc-num">03</div>
+          <div class="svc-icon">📱</div>
+          <h3>Mobile App Development</h3>
+          <p>
+            Native iOS & Android or cross-platform React Native apps. Clean UI,
+            smooth UX, and rock-solid performance.
+          </p>
+          <a href="#" class="svc-link">Learn more →</a>
+        </div>
+        <div class="svc-card">
+          <div class="svc-num">04</div>
+          <div class="svc-icon">🎨</div>
+          <h3>UI/UX Design</h3>
+          <p>
+            Research-driven design systems, wireframes, and interactive
+            prototypes that users love from the first interaction.
+          </p>
+          <a href="#" class="svc-link">Learn more →</a>
+        </div>
+        <div class="svc-card">
+          <div class="svc-num">05</div>
+          <div class="svc-icon">🏷️</div>
+          <h3>Brand Identity</h3>
+          <p>
+            Logo design, color systems, typography, and brand guidelines —
+            identities that stand out and stay consistent.
+          </p>
+          <a href="#" class="svc-link">Learn more →</a>
+        </div>
+        <div class="svc-card">
+          <div class="svc-num">06</div>
+          <div class="svc-icon">🚀</div>
+          <h3>Product Strategy</h3>
+          <p>
+            Market research, feature roadmaps, and go-to-market planning that
+            turns your vision into revenue.
+          </p>
+          <a href="#" class="svc-link">Learn more →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ WHY US ══ -->
+    <section class="why">
+      <div class="why-inner">
+        <div class="why-layout">
+          <div class="why-left">
+            <div class="s-label">Why NexGen Studio</div>
+            <h2 class="s-title">Built Different.<br />Delivered Fast.</h2>
+            <p class="s-sub">
+              We're not an agency that over-promises and under-delivers. We're a
+              focused team that ships world-class products — on time, every
+              time.
+            </p>
+            <div class="big-stat">
+              <div class="bs-item">
+                <div class="bs-val">8wk</div>
+                <div class="bs-lbl">Avg. MVP delivery</div>
+              </div>
+              <div class="bs-item">
+                <div class="bs-val">3x</div>
+                <div class="bs-lbl">Faster than in-house</div>
+              </div>
+              <div class="bs-item">
+                <div class="bs-val">0</div>
+                <div class="bs-lbl">Failed launches</div>
+              </div>
+            </div>
+          </div>
+          <div class="why-right">
+            <div class="why-card">
+              <div class="why-card-icon ic-cyan">⚡</div>
+              <div>
+                <h4>Speed without compromise</h4>
+                <p>
+                  Agile sprints, weekly demos, zero bureaucracy. You see real
+                  progress every single week.
+                </p>
+              </div>
+            </div>
+            <div class="why-card">
+              <div class="why-card-icon ic-blue">🎯</div>
+              <div>
+                <h4>Obsessively user-focused</h4>
+                <p>
+                  We design for real humans. Every decision is backed by user
+                  research, not guesswork.
+                </p>
+              </div>
+            </div>
+            <div class="why-card">
+              <div class="why-card-icon ic-violet">🏗️</div>
+              <div>
+                <h4>Built to scale from day one</h4>
+                <p>
+                  Clean code, proper architecture, and infrastructure that grows
+                  with your user base.
+                </p>
+              </div>
+            </div>
+            <div class="why-card">
+              <div class="why-card-icon ic-amber">🤝</div>
+              <div>
+                <h4>True partners, not vendors</h4>
+                <p>
+                  We care about your success beyond the invoice. Ongoing
+                  support, advice, and growth hacking included.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ PROCESS ══ -->
+    <section id="process" class="process">
+      <div class="process-head">
+        <div class="s-label">How We Work</div>
+        <h2 class="s-title">From Idea to Launch</h2>
+        <p class="s-sub">
+          A proven 4-step process that keeps you in control while we handle the
+          complexity.
+        </p>
+      </div>
+      <div class="steps">
+        <div class="steps-line"></div>
+        <div class="step">
+          <div class="step-circle">
+            <div class="step-n">01</div>
+            <div class="step-emoji">🔍</div>
+          </div>
+          <h4>Discover</h4>
+          <p>
+            Deep dive into your goals, users, and market. We define exactly what
+            to build and why — before a single pixel is drawn.
+          </p>
+        </div>
+        <div class="step">
+          <div class="step-circle">
+            <div class="step-n">02</div>
+            <div class="step-emoji">🎨</div>
+          </div>
+          <h4>Design</h4>
+          <p>
+            Wireframes, design system, and full UI. You approve every screen
+            before development begins. No surprises.
+          </p>
+        </div>
+        <div class="step">
+          <div class="step-circle">
+            <div class="step-n">03</div>
+            <div class="step-emoji">⚙️</div>
+          </div>
+          <h4>Build</h4>
+          <p>
+            2-week agile sprints with weekly demos. Clean, documented, scalable
+            code — reviewed and tested continuously.
+          </p>
+        </div>
+        <div class="step">
+          <div class="step-circle">
+            <div class="step-n">04</div>
+            <div class="step-emoji">🚀</div>
+          </div>
+          <h4>Launch & Grow</h4>
+          <p>
+            QA, deployment, monitoring, and ongoing support. We don't disappear
+            post-launch — we help you grow.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ TECH STACK ══ -->
+    <section class="stack">
+      <div class="stack-inner">
+        <div class="stack-head">
+          <div class="s-label">Our Stack</div>
+          <h2 class="s-title">Built with the Best Tools</h2>
+          <p class="s-sub" style="margin: 0 auto">
+            We use modern, proven tech that scales — no legacy frameworks, no
+            surprises.
+          </p>
+        </div>
+        <div class="stack-grid">
+          <div class="stack-tile">
+            <div class="st-icon">⚛️</div>
+            <div class="st-name">React</div>
+          </div>
+          <div class="stack-tile">
+            <div class="st-icon">▲</div>
+            <div class="st-name">Next.js</div>
+          </div>
+          <div class="stack-tile">
+            <div class="st-icon">🟦</div>
+            <div class="st-name">TypeScript</div>
+          </div>
+          <div class="stack-tile">
+            <div class="st-icon">🟢</div>
+            <div class="st-name">Node.js</div>
+          </div>
+          <div class="stack-tile">
+            <div class="st-icon">🐘</div>
+            <div class="st-name">PostgreSQL</div>
+          </div>
+          <div class="stack-tile">
+            <div class="st-icon">🔥</div>
+            <div class="st-name">Firebase</div>
+          </div>
+          <div class="stack-tile">
+            <div class="st-icon">📱</div>
+            <div class="st-name">React Native</div>
+          </div>
+          <div class="stack-tile">
+            <div class="st-icon">🐍</div>
+            <div class="st-name">Python</div>
+          </div>
+          <div class="stack-tile">
+            <div class="st-icon">☁️</div>
+            <div class="st-name">AWS</div>
+          </div>
+          <div class="stack-tile">
+            <div class="st-icon">🐳</div>
+            <div class="st-name">Docker</div>
+          </div>
+          <div class="stack-tile">
+            <div class="st-icon">🎨</div>
+            <div class="st-name">Figma</div>
+          </div>
+          <div class="stack-tile">
+            <div class="st-icon">💳</div>
+            <div class="st-name">Stripe</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ PRICING ══ -->
+    <section id="pricing" class="pricing">
+      <div class="pricing-head">
+        <div class="s-label">Transparent Pricing</div>
+        <h2 class="s-title">Simple, Honest Packages</h2>
+        <p class="s-sub">
+          No hidden fees, no scope creep surprises. Pick the package that fits
+          your stage.
+        </p>
+      </div>
+      <div class="pricing-grid">
+        <div class="price-card">
+          <div class="price-name">Starter</div>
+          <div class="price-desc">
+            Perfect for early-stage startups validating their idea with a
+            polished MVP.
+          </div>
+          <div class="price-amount"><sub>$</sub>4,999</div>
+          <div class="price-period">one-time project fee</div>
+          <ul class="price-features">
+            <li>Landing page or simple web app</li>
+            <li>UI/UX design included</li>
+            <li>Mobile-responsive</li>
+            <li>2 rounds of revisions</li>
+            <li>4-week delivery</li>
+            <li>30-day post-launch support</li>
+          </ul>
+          <button class="price-btn price-btn-outline">Get Started</button>
+        </div>
+        <div class="price-card featured">
+          <div class="price-badge">Most Popular</div>
+          <div class="price-name">Growth</div>
+          <div class="price-desc">
+            For startups ready to build a full product and go to market with
+            confidence.
+          </div>
+          <div class="price-amount"><sub>$</sub>14,999</div>
+          <div class="price-period">one-time project fee</div>
+          <ul class="price-features">
+            <li>Full SaaS or mobile app</li>
+            <li>Complete design system</li>
+            <li>Auth, billing & dashboard</li>
+            <li>Backend API development</li>
+            <li>8-week delivery</li>
+            <li>90-day post-launch support</li>
+          </ul>
+          <button class="price-btn price-btn-fill">Get Started →</button>
+        </div>
+        <div class="price-card">
+          <div class="price-name">Scale</div>
+          <div class="price-desc">
+            Enterprise-grade product development with dedicated team and ongoing
+            retainer.
+          </div>
+          <div class="price-amount">Custom</div>
+          <div class="price-period">monthly retainer</div>
+          <ul class="price-features">
+            <li>Dedicated dev + design team</li>
+            <li>Unlimited features & revisions</li>
+            <li>Custom integrations & APIs</li>
+            <li>Product strategy & roadmap</li>
+            <li>Priority support 24/7</li>
+            <li>Ongoing maintenance</li>
+          </ul>
+          <button class="price-btn price-btn-outline">Book a Call</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ PORTFOLIO ══ -->
+    <section id="work" class="portfolio">
+      <div class="port-inner">
+        <div class="port-head">
+          <div class="s-label">Our Work</div>
+          <h2 class="s-title">Recent Projects</h2>
+          <p class="s-sub">
+            From SaaS to consumer apps — every project ships with intention.
+          </p>
+        </div>
+        <div class="port-grid">
+          <div class="port-card">
+            <div class="port-thumb pt-1">🛰️</div>
+            <div class="port-body">
+              <h3>OrbitSaaS — Analytics Platform</h3>
+              <p>Real-time business intelligence SaaS</p>
+              <div class="port-tags">
+                <span class="ptag">SaaS</span><span class="ptag">React</span
+                ><span class="ptag">Node.js</span>
+              </div>
+            </div>
+          </div>
+          <div class="port-card">
+            <div class="port-thumb pt-2">🌿</div>
+            <div class="port-body">
+              <h3>GreenPath — Mobile App</h3>
+              <p>Sustainability tracker iOS & Android</p>
+              <div class="port-tags">
+                <span class="ptag">Mobile</span
+                ><span class="ptag">React Native</span>
+              </div>
+            </div>
+          </div>
+          <div class="port-card">
+            <div class="port-thumb pt-3">💄</div>
+            <div class="port-body">
+              <h3>Lumé — E-Commerce</h3>
+              <p>Luxury beauty brand web presence</p>
+              <div class="port-tags">
+                <span class="ptag">Website</span
+                ><span class="ptag">Next.js</span>
+              </div>
+            </div>
+          </div>
+          <div class="port-card">
+            <div class="port-thumb pt-4">💰</div>
+            <div class="port-body">
+              <h3>Vaultify — Fintech SaaS</h3>
+              <p>Personal finance management platform</p>
+              <div class="port-tags">
+                <span class="ptag">SaaS</span><span class="ptag">FinTech</span
+                ><span class="ptag">Dashboard</span>
+              </div>
+            </div>
+          </div>
+          <div class="port-card">
+            <div class="port-thumb pt-5">🏥</div>
+            <div class="port-body">
+              <h3>MediLink — Health App</h3>
+              <p>Doctor-patient scheduling & telehealth</p>
+              <div class="port-tags">
+                <span class="ptag">Mobile</span
+                ><span class="ptag">HealthTech</span>
+              </div>
+            </div>
+          </div>
+          <div class="port-card">
+            <div class="port-thumb pt-6">🎮</div>
+            <div class="port-body">
+              <h3>PlayForge — Gaming Platform</h3>
+              <p>Community & leaderboard SaaS for gamers</p>
+              <div class="port-tags">
+                <span class="ptag">SaaS</span><span class="ptag">Gaming</span
+                ><span class="ptag">Real-time</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ TESTIMONIALS ══ -->
+    <section class="testi">
+      <div class="testi-head">
+        <div class="s-label">Client Love</div>
+        <h2 class="s-title">What Our Clients Say</h2>
+        <p class="s-sub">
+          Real words from real founders who trusted us to build their vision.
+        </p>
+      </div>
+      <div class="testi-grid">
+        <div class="t-card">
+          <div class="t-stars">★★★★★</div>
+          <p class="t-quote">
+            "NexGen Studio turned our rough idea into a polished SaaS in 8
+            weeks. The team is sharp, fast, and genuinely invested in our
+            success."
+          </p>
+          <div class="t-author">
+            <div class="t-av av1">A</div>
+            <div>
+              <div class="t-name">Aisha Rahman</div>
+              <div class="t-role">CEO, DataVault AI</div>
+            </div>
+          </div>
+        </div>
+        <div class="t-card">
+          <div class="t-stars">★★★★★</div>
+          <p class="t-quote">
+            "Our app went from 0 to 10k users in the first month. The UX was so
+            intuitive that users didn't even need a tutorial. Phenomenal work."
+          </p>
+          <div class="t-author">
+            <div class="t-av av2">M</div>
+            <div>
+              <div class="t-name">Marcus Chen</div>
+              <div class="t-role">Founder, GreenTrack</div>
+            </div>
+          </div>
+        </div>
+        <div class="t-card">
+          <div class="t-stars">★★★★★</div>
+          <p class="t-quote">
+            "The brand identity they built is something we are incredibly proud
+            of. It perfectly captures our vision and resonates with our
+            customers."
+          </p>
+          <div class="t-author">
+            <div class="t-av av3">S</div>
+            <div>
+              <div class="t-name">Sofia Ortega</div>
+              <div class="t-role">Co-Founder, Lumé Beauty</div>
+            </div>
+          </div>
+        </div>
+        <div class="t-card">
+          <div class="t-stars">★★★★★</div>
+          <p class="t-quote">
+            "We'd been burned by agencies before. NexGen was different —
+            transparent, on-time, and the code quality was exceptional. Will use
+            again."
+          </p>
+          <div class="t-author">
+            <div class="t-av av4">R</div>
+            <div>
+              <div class="t-name">Ravi Patel</div>
+              <div class="t-role">CTO, Vaultify</div>
+            </div>
+          </div>
+        </div>
+        <div class="t-card">
+          <div class="t-stars">★★★★★</div>
+          <p class="t-quote">
+            "From the discovery call to the final delivery, every step was
+            professional and stress-free. They just get it. Highest
+            recommendation possible."
+          </p>
+          <div class="t-author">
+            <div class="t-av av5">J</div>
+            <div>
+              <div class="t-name">Jenna Williams</div>
+              <div class="t-role">Founder, MediLink</div>
+            </div>
+          </div>
+        </div>
+        <div class="t-card">
+          <div class="t-stars">★★★★★</div>
+          <p class="t-quote">
+            "Our new website converted 3x better than the old one in the very
+            first week. The attention to detail in the design is something else
+            entirely."
+          </p>
+          <div class="t-author">
+            <div class="t-av av6">D</div>
+            <div>
+              <div class="t-name">Daniel Okafor</div>
+              <div class="t-role">CMO, PlayForge</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ BRAND IDENTITY ══ -->
+    <section id="brand" class="brand">
+      <div class="brand-head">
+        <div class="s-label">Brand Identity</div>
+        <h2 class="s-title">The NexGen Studio Brand</h2>
+        <p class="s-sub" style="margin: 0 auto">
+          A visual system built on precision, ambition, and forward momentum.
+        </p>
+      </div>
+      <div class="brand-grid">
+        <div class="brand-card">
+          <div class="brand-card-title">Color Palette</div>
+          <div class="palette-row">
+            <div class="swatch">
+              <div class="sw-circle" style="background: #3bffd8"></div>
+              <div class="sw-label">#3BFFD8</div>
+            </div>
+            <div class="swatch">
+              <div class="sw-circle" style="background: #5b8dff"></div>
+              <div class="sw-label">#5B8DFF</div>
+            </div>
+            <div class="swatch">
+              <div class="sw-circle" style="background: #a855f7"></div>
+              <div class="sw-label">#A855F7</div>
+            </div>
+            <div class="swatch">
+              <div class="sw-circle" style="background: #ffb547"></div>
+              <div class="sw-label">#FFB547</div>
+            </div>
+            <div class="swatch">
+              <div
+                class="sw-circle"
+                style="background: #070810; border: 1px solid #3a3c5a"
+              ></div>
+              <div class="sw-label">#070810</div>
+            </div>
+            <div class="swatch">
+              <div
+                class="sw-circle"
+                style="background: #e8e6ff; border: 1px solid #3a3c5a"
+              ></div>
+              <div class="sw-label">#E8E6FF</div>
+            </div>
+          </div>
+          <div
+            style="
+              margin-top: 24px;
+              display: flex;
+              flex-direction: column;
+              gap: 8px;
+            "
+          >
+            <div
+              style="
+                display: flex;
+                gap: 10px;
+                align-items: center;
+                font-size: 13px;
+              "
+            >
+              <span style="color: #3bffd8; font-size: 16px">●</span
+              ><span style="color: var(--muted)">Electric Cyan — Primary</span>
+            </div>
+            <div
+              style="
+                display: flex;
+                gap: 10px;
+                align-items: center;
+                font-size: 13px;
+              "
+            >
+              <span style="color: #5b8dff; font-size: 16px">●</span
+              ><span style="color: var(--muted)">Royal Blue — Secondary</span>
+            </div>
+            <div
+              style="
+                display: flex;
+                gap: 10px;
+                align-items: center;
+                font-size: 13px;
+              "
+            >
+              <span style="color: #a855f7; font-size: 16px">●</span
+              ><span style="color: var(--muted)">Soft Violet — Accent</span>
+            </div>
+            <div
+              style="
+                display: flex;
+                gap: 10px;
+                align-items: center;
+                font-size: 13px;
+              "
+            >
+              <span style="color: #ffb547; font-size: 16px">●</span
+              ><span style="color: var(--muted)">Warm Amber — Highlight</span>
+            </div>
+          </div>
+        </div>
+        <div class="brand-card">
+          <div class="brand-card-title">Typography</div>
+          <div class="type-h">NexGen</div>
+          <div class="type-meta">Syne 800 — Display & Headings</div>
+          <div
+            style="
+              margin-top: 24px;
+              padding-top: 24px;
+              border-top: 1px solid var(--border);
+            "
+          >
+            <p class="type-sub">
+              We design and build digital products that push the world forward,
+              one pixel at a time.
+            </p>
+            <div class="type-meta" style="margin-top: 10px">
+              Epilogue 300 — Body & UI Text
+            </div>
+          </div>
+        </div>
+        <div class="brand-card">
+          <div class="brand-card-title">Logo Variants</div>
+          <div class="lv-list">
+            <div class="lv lv-dark-bg">
+              <svg width="34" height="34" viewBox="0 0 48 48" fill="none">
+                <defs>
+                  <linearGradient id="lv1a" x1="0" y1="0" x2="1" y2="1">
+                    <stop stop-color="#3BFFD8" />
+                    <stop offset="1" stop-color="#5B8DFF" />
+                  </linearGradient>
+                  <linearGradient id="lv1b" x1="0" y1="0" x2="1" y2="1">
+                    <stop stop-color="#5B8DFF" />
+                    <stop offset="1" stop-color="#A855F7" />
+                  </linearGradient>
+                </defs>
+                <rect width="48" height="48" rx="13" fill="#111226" />
+                <line
+                  x1="11"
+                  y1="34"
+                  x2="11"
+                  y2="14"
+                  stroke="url(#lv1a)"
+                  stroke-width="4"
+                  stroke-linecap="round"
+                />
+                <line
+                  x1="11"
+                  y1="14"
+                  x2="25"
+                  y2="34"
+                  stroke="url(#lv1a)"
+                  stroke-width="4"
+                  stroke-linecap="round"
+                />
+                <line
+                  x1="25"
+                  y1="14"
+                  x2="25"
+                  y2="34"
+                  stroke="url(#lv1b)"
+                  stroke-width="4"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M31 20 A10 10 0 1 1 31 34"
+                  stroke="url(#lv1a)"
+                  stroke-width="3.5"
+                  fill="none"
+                  stroke-linecap="round"
+                />
+                <line
+                  x1="31"
+                  y1="27"
+                  x2="41"
+                  y2="27"
+                  stroke="url(#lv1a)"
+                  stroke-width="3.5"
+                  stroke-linecap="round"
+                />
+                <circle cx="41" cy="20" r="3.5" fill="#A855F7" />
+              </svg>
+              <span class="lv-text">NexGen <em>Studio</em></span>
+            </div>
+            <div class="lv lv-light-bg">
+              <svg width="34" height="34" viewBox="0 0 48 48" fill="none">
+                <defs>
+                  <linearGradient id="lv2a" x1="0" y1="0" x2="1" y2="1">
+                    <stop stop-color="#00C49A" />
+                    <stop offset="1" stop-color="#5B8DFF" />
+                  </linearGradient>
+                </defs>
+                <rect width="48" height="48" rx="13" fill="#D4D1EE" />
+                <line
+                  x1="11"
+                  y1="34"
+                  x2="11"
+                  y2="14"
+                  stroke="url(#lv2a)"
+                  stroke-width="4"
+                  stroke-linecap="round"
+                />
+                <line
+                  x1="11"
+                  y1="14"
+                  x2="25"
+                  y2="34"
+                  stroke="url(#lv2a)"
+                  stroke-width="4"
+                  stroke-linecap="round"
+                />
+                <line
+                  x1="25"
+                  y1="14"
+                  x2="25"
+                  y2="34"
+                  stroke="#5B8DFF"
+                  stroke-width="4"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M31 20 A10 10 0 1 1 31 34"
+                  stroke="url(#lv2a)"
+                  stroke-width="3.5"
+                  fill="none"
+                  stroke-linecap="round"
+                />
+                <line
+                  x1="31"
+                  y1="27"
+                  x2="41"
+                  y2="27"
+                  stroke="url(#lv2a)"
+                  stroke-width="3.5"
+                  stroke-linecap="round"
+                />
+                <circle cx="41" cy="20" r="3.5" fill="#A855F7" />
+              </svg>
+              <span class="lv-text lv-light-bg" style="background: none"
+                >NexGen <em>Studio</em></span
+              >
+            </div>
+            <div class="lv lv-grad-bg">
+              <svg width="34" height="34" viewBox="0 0 48 48" fill="none">
+                <rect width="48" height="48" rx="13" fill="rgba(0,0,0,0.15)" />
+                <line
+                  x1="11"
+                  y1="34"
+                  x2="11"
+                  y2="14"
+                  stroke="#070810"
+                  stroke-width="4"
+                  stroke-linecap="round"
+                />
+                <line
+                  x1="11"
+                  y1="14"
+                  x2="25"
+                  y2="34"
+                  stroke="#070810"
+                  stroke-width="4"
+                  stroke-linecap="round"
+                />
+                <line
+                  x1="25"
+                  y1="14"
+                  x2="25"
+                  y2="34"
+                  stroke="rgba(7,8,16,0.5)"
+                  stroke-width="4"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M31 20 A10 10 0 1 1 31 34"
+                  stroke="#070810"
+                  stroke-width="3.5"
+                  fill="none"
+                  stroke-linecap="round"
+                />
+                <line
+                  x1="31"
+                  y1="27"
+                  x2="41"
+                  y2="27"
+                  stroke="#070810"
+                  stroke-width="3.5"
+                  stroke-linecap="round"
+                />
+                <circle cx="41" cy="20" r="3.5" fill="rgba(7,8,16,0.6)" />
+              </svg>
+              <span class="lv-text">NexGen Studio</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ FAQ ══ -->
+    <section class="faq">
+      <div class="faq-inner">
+        <div class="faq-head">
+          <div class="s-label">FAQ</div>
+          <h2 class="s-title">Common Questions</h2>
+          <p class="s-sub">
+            Everything you need to know before working with us.
+          </p>
+        </div>
+        <div class="faq-list">
+          <div class="faq-item open">
+            <div class="faq-q" onclick="toggleFaq(this)">
+              <span>How long does a typical project take?</span>
+              <div class="faq-chevron">▼</div>
+            </div>
+            <div class="faq-a" style="max-height: 200px">
+              <div class="faq-a-inner">
+                It depends on scope. A landing page takes 2–3 weeks. A full SaaS
+                MVP typically takes 6–10 weeks. A complex mobile app with a
+                backend is 10–14 weeks. We always give you an honest timeline
+                upfront before any work begins.
+              </div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q" onclick="toggleFaq(this)">
+              <span>Do you work with early-stage startups?</span>
+              <div class="faq-chevron">▼</div>
+            </div>
+            <div class="faq-a">
+              <div class="faq-a-inner">
+                Absolutely — many of our best projects started at the idea
+                stage. We help you define the MVP, validate assumptions, and
+                build only what matters. We've worked with founders who had
+                nothing but a napkin sketch and turned it into a funded product.
+              </div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q" onclick="toggleFaq(this)">
+              <span>What happens after the project is launched?</span>
+              <div class="faq-chevron">▼</div>
+            </div>
+            <div class="faq-a">
+              <div class="faq-a-inner">
+                All packages include a post-launch support period (30–90 days
+                depending on tier). After that, many clients move to a monthly
+                retainer for ongoing development and maintenance. We never just
+                disappear after delivery.
+              </div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q" onclick="toggleFaq(this)">
+              <span>Will I own the source code?</span>
+              <div class="faq-chevron">▼</div>
+            </div>
+            <div class="faq-a">
+              <div class="faq-a-inner">
+                Yes, 100%. Once the project is paid in full, all source code,
+                assets, and design files belong entirely to you. We hand over
+                everything on a private GitHub repository or your preferred
+                platform.
+              </div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q" onclick="toggleFaq(this)">
+              <span>Can you work with our existing codebase?</span>
+              <div class="faq-chevron">▼</div>
+            </div>
+            <div class="faq-a">
+              <div class="faq-a-inner">
+                Yes. We frequently join existing projects to add features, fix
+                technical debt, or revamp the UI/UX. We'll do a thorough code
+                audit first and give you an honest assessment before committing.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ CTA BANNER ══ -->
+    <section class="cta-banner">
+      <div class="cta-inner">
+        <div class="s-label">Ready to Build?</div>
+        <h2 class="s-title">
+          Let's Create Something<br /><span class="g">Remarkable Together</span>
+        </h2>
+        <p class="s-sub">
+          Tell us your idea. We'll turn it into a product the world needs — on
+          time, on budget, and built to last.
+        </p>
+        <div class="cta-btns">
+          <button class="btn-prime">Book a Free Discovery Call →</button>
+          <button class="btn-ghost">hello@nexgenstudio.io</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ FOOTER ══ -->
+    <footer>
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="#" class="logo">
+            <svg width="34" height="34" viewBox="0 0 48 48" fill="none">
+              <defs>
+                <linearGradient id="fg1" x1="0" y1="0" x2="1" y2="1">
+                  <stop stop-color="#3BFFD8" />
+                  <stop offset="1" stop-color="#5B8DFF" />
+                </linearGradient>
+                <linearGradient id="fg2" x1="0" y1="0" x2="1" y2="1">
+                  <stop stop-color="#5B8DFF" />
+                  <stop offset="1" stop-color="#A855F7" />
+                </linearGradient>
+              </defs>
+              <rect width="48" height="48" rx="13" fill="#111226" />
+              <line
+                x1="11"
+                y1="34"
+                x2="11"
+                y2="14"
+                stroke="url(#fg1)"
+                stroke-width="4"
+                stroke-linecap="round"
+              />
+              <line
+                x1="11"
+                y1="14"
+                x2="25"
+                y2="34"
+                stroke="url(#fg1)"
+                stroke-width="4"
+                stroke-linecap="round"
+              />
+              <line
+                x1="25"
+                y1="14"
+                x2="25"
+                y2="34"
+                stroke="url(#fg2)"
+                stroke-width="4"
+                stroke-linecap="round"
+              />
+              <path
+                d="M31 20 A10 10 0 1 1 31 34"
+                stroke="url(#fg1)"
+                stroke-width="3.5"
+                fill="none"
+                stroke-linecap="round"
+              />
+              <line
+                x1="31"
+                y1="27"
+                x2="41"
+                y2="27"
+                stroke="url(#fg1)"
+                stroke-width="3.5"
+                stroke-linecap="round"
+              />
+              <circle cx="41" cy="20" r="3.5" fill="#A855F7" />
+            </svg>
+            <span class="logo-wordmark">NexGen <em>Studio</em></span>
+          </a>
+          <p>
+            Next generation digital studio. SaaS, websites & mobile apps for
+            startups that want to lead.
+          </p>
+          <div class="social-row">
+            <a class="social-ico" href="#">𝕏</a>
+            <a class="social-ico" href="#">in</a>
+            <a class="social-ico" href="#">▶</a>
+            <a class="social-ico" href="#">⬡</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h5>Services</h5>
+          <ul>
+            <li><a href="#">SaaS Development</a></li>
+            <li><a href="#">Website Design</a></li>
+            <li><a href="#">Mobile Apps</a></li>
+            <li><a href="#">UI/UX Design</a></li>
+            <li><a href="#">Brand Identity</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Company</h5>
+          <ul>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Our Work</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Press Kit</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Contact</h5>
+          <ul>
+            <li><a href="#">hello@nexgenstudio.io</a></li>
+            <li><a href="#">Book a Free Call</a></li>
+            <li><a href="#">LinkedIn</a></li>
+            <li><a href="#">Twitter / X</a></li>
+            <li><a href="#">WhatsApp</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 NexGen Studio. All rights reserved.</p>
+        <div class="footer-badge"><span></span> Available for new projects</div>
+      </div>
+    </footer>
+
+    <script>
+      function toggleFaq(el) {
+        const item = el.parentElement;
+        const answer = item.querySelector(".faq-a");
+        const isOpen = item.classList.contains("open");
+        // Close all
+        document.querySelectorAll(".faq-item").forEach((i) => {
+          i.classList.remove("open");
+          i.querySelector(".faq-a").style.maxHeight = "0";
+        });
+        // Open clicked if it was closed
+        if (!isOpen) {
+          item.classList.add("open");
+          answer.style.maxHeight = answer.scrollHeight + "px";
+        }
+      }
+      // Init open state
+      document.querySelectorAll(".faq-item.open").forEach((i) => {
+        i.querySelector(".faq-a").style.maxHeight =
+          i.querySelector(".faq-a").scrollHeight + "px";
+      });
+    </script>
+  </body>
+</html>
