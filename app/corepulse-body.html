@@ -1,0 +1,1395 @@
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="blob b3"></div>
+
+    <!-- ══ NAV ══ -->
+    <nav>
+      <a href="#" class="logo">
+        <!-- INLINE NAV MARK -->
+        <svg
+          class="logo-icon"
+          viewBox="0 0 48 56"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <defs>
+            <linearGradient id="nm1" x1="0" y1="0" x2="1" y2="1">
+              <stop stop-color="#FF5C2B" />
+              <stop offset="1" stop-color="#FFC94A" />
+            </linearGradient>
+            <filter id="ngf">
+              <feGaussianBlur stdDeviation="1.2" result="b" />
+              <feMerge>
+                <feMergeNode in="b" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+          <!-- Hex -->
+          <path
+            d="M24 2 L46 14 L46 42 L24 54 L2 42 L2 14 Z"
+            fill="#1C1815"
+            stroke="url(#nm1)"
+            stroke-width="1.5"
+            stroke-opacity=".5"
+          />
+          <!-- Pulse waveform -->
+          <line
+            x1="4"
+            y1="28"
+            x2="12"
+            y2="28"
+            stroke="url(#nm1)"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            filter="url(#ngf)"
+          />
+          <polyline
+            points="12,28 16,28 19,18 22,38 25,28 28,28"
+            stroke="url(#nm1)"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            fill="none"
+            filter="url(#ngf)"
+          />
+          <polyline
+            points="28,28 31,28 33,22 35,34 37,28 41,28"
+            stroke="url(#nm1)"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            fill="none"
+            filter="url(#ngf)"
+            opacity=".7"
+          />
+          <line
+            x1="41"
+            y1="28"
+            x2="44"
+            y2="28"
+            stroke="url(#nm1)"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            filter="url(#ngf)"
+            opacity=".45"
+          />
+          <!-- Center dot -->
+          <circle cx="24" cy="28" r="3" fill="#FFC94A" filter="url(#ngf)" />
+        </svg>
+        <div class="logo-wm">
+          <span class="top">CorePulse</span>
+          <span class="bot">Studio</span>
+        </div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+      </ul>
+      <div class="nav-right">
+        <button class="nav-login">Login</button>
+        <button class="nav-cta">Start a Project →</button>
+      </div>
+    </nav>
+
+    <!-- ══ HERO ══ -->
+    <section class="hero">
+      <div class="hero-left">
+        <div class="hero-tag">
+          <div class="hero-tag-dot"></div>
+          SaaS · Web · Mobile Studio
+        </div>
+        <h1 class="hero-h1">
+          <span class="plain">The Pulse</span>
+          <span class="plain">at the</span>
+          <span class="accent">Core of Your</span>
+          <span class="accent">Product.</span>
+        </h1>
+        <p class="hero-p">
+          CorePulse Studio designs and builds SaaS platforms, websites, and
+          mobile apps that beat with purpose — fast, beautiful, and built to
+          scale.
+        </p>
+        <div class="hero-btns">
+          <button class="btn-prime">Start Your Project →</button>
+          <button class="btn-ghost">View Our Work ↗</button>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="hero-card">
+          <!-- Animated pulse monitor -->
+          <div class="pulse-monitor">
+            <div class="pm-label">Live Product Pulse</div>
+            <svg
+              class="pulse-svg"
+              viewBox="0 0 340 60"
+              preserveAspectRatio="none"
+            >
+              <defs>
+                <linearGradient id="pulseG" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#FF5C2B" />
+                  <stop offset="50%" stop-color="#FF8C42" />
+                  <stop offset="100%" stop-color="#FFC94A" />
+                </linearGradient>
+              </defs>
+              <!-- Background faint line -->
+              <line
+                x1="0"
+                y1="30"
+                x2="340"
+                y2="30"
+                stroke="#3D3830"
+                stroke-width="1"
+              />
+              <!-- Pulse waveform path -->
+              <path
+                class="pulse-path"
+                d="M0,30 L40,30 L55,30 L65,8 L75,52 L85,30 L100,30 L112,30 L120,18 L128,42 L136,30 L160,30 L180,30 L200,30 L215,30 L225,10 L235,50 L245,30 L260,30 L275,30 L285,20 L293,40 L300,30 L340,30"
+              />
+              <!-- Glow dot at current position -->
+              <circle
+                cx="300"
+                cy="30"
+                r="5"
+                fill="#FF5C2B"
+                opacity=".6"
+                filter="url(#ngf)"
+              >
+                <animate
+                  attributeName="opacity"
+                  values=".6;1;.6"
+                  dur="1.5s"
+                  repeatCount="indefinite"
+                />
+              </circle>
+            </svg>
+          </div>
+          <!-- Metrics -->
+          <div class="hero-metrics-grid">
+            <div class="hm-card">
+              <div class="hm-val">150+</div>
+              <div class="hm-lbl">Projects shipped</div>
+            </div>
+            <div class="hm-card">
+              <div class="hm-val">98%</div>
+              <div class="hm-lbl">Client satisfaction</div>
+            </div>
+            <div class="hm-card">
+              <div class="hm-val">8wk</div>
+              <div class="hm-lbl">Avg. MVP time</div>
+            </div>
+            <div class="hm-card">
+              <div class="hm-val">40+</div>
+              <div class="hm-lbl">Startups helped</div>
+            </div>
+          </div>
+          <!-- Clients -->
+          <div class="hero-clients">
+            <div class="client-avs">
+              <div class="client-av ca1">A</div>
+              <div class="client-av ca2">M</div>
+              <div class="client-av ca3">R</div>
+              <div class="client-av ca4">J</div>
+            </div>
+            <div class="client-text">
+              Trusted by <strong>40+ founders</strong> worldwide
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ TICKER ══ -->
+    <div class="ticker">
+      <div class="ticker-track">
+        <div class="ticker-item">
+          SaaS Development <span class="ticker-sep">◆</span>
+        </div>
+        <div class="ticker-item">
+          Web Design <span class="ticker-sep">◆</span>
+        </div>
+        <div class="ticker-item">
+          Mobile Apps <span class="ticker-sep">◆</span>
+        </div>
+        <div class="ticker-item">
+          UI/UX Design <span class="ticker-sep">◆</span>
+        </div>
+        <div class="ticker-item">
+          Brand Identity <span class="ticker-sep">◆</span>
+        </div>
+        <div class="ticker-item">
+          Product Strategy <span class="ticker-sep">◆</span>
+        </div>
+        <div class="ticker-item">
+          React & Next.js <span class="ticker-sep">◆</span>
+        </div>
+        <div class="ticker-item">
+          iOS & Android <span class="ticker-sep">◆</span>
+        </div>
+        <div class="ticker-item">
+          SaaS Development <span class="ticker-sep">◆</span>
+        </div>
+        <div class="ticker-item">
+          Web Design <span class="ticker-sep">◆</span>
+        </div>
+        <div class="ticker-item">
+          Mobile Apps <span class="ticker-sep">◆</span>
+        </div>
+        <div class="ticker-item">
+          UI/UX Design <span class="ticker-sep">◆</span>
+        </div>
+        <div class="ticker-item">
+          Brand Identity <span class="ticker-sep">◆</span>
+        </div>
+        <div class="ticker-item">
+          Product Strategy <span class="ticker-sep">◆</span>
+        </div>
+        <div class="ticker-item">
+          React & Next.js <span class="ticker-sep">◆</span>
+        </div>
+        <div class="ticker-item">
+          iOS & Android <span class="ticker-sep">◆</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ SERVICES ══ -->
+    <section id="services" class="services">
+      <div class="svc-head">
+        <div>
+          <div class="s-label">What We Do</div>
+          <h2 class="s-title">
+            Services That <span class="g">Drive Results</span>
+          </h2>
+        </div>
+        <p class="s-sub">
+          End-to-end digital product development — from the first wireframe to
+          the day you hit 100k users.
+        </p>
+      </div>
+      <div class="svc-grid">
+        <div class="svc-card">
+          <div class="svc-num">01 — CORE</div>
+          <div class="svc-icon-wrap">⚡</div>
+          <h3>SaaS Development</h3>
+          <p>
+            Full-stack SaaS platforms built with modern architecture. Auth,
+            billing, dashboards, APIs — from MVP to enterprise-grade.
+          </p>
+          <a href="#" class="svc-arrow">Explore →</a>
+        </div>
+        <div class="svc-card">
+          <div class="svc-num">02 — CORE</div>
+          <div class="svc-icon-wrap">🌐</div>
+          <h3>Website Design & Dev</h3>
+          <p>
+            Blazing-fast, conversion-optimised websites. Marketing sites and web
+            apps that look stunning and perform under pressure.
+          </p>
+          <a href="#" class="svc-arrow">Explore →</a>
+        </div>
+        <div class="svc-card">
+          <div class="svc-num">03 — CORE</div>
+          <div class="svc-icon-wrap">📱</div>
+          <h3>Mobile App Development</h3>
+          <p>
+            Native iOS & Android or cross-platform apps. Clean UI, seamless UX,
+            and backend integrations that hold up at scale.
+          </p>
+          <a href="#" class="svc-arrow">Explore →</a>
+        </div>
+        <div class="svc-card">
+          <div class="svc-num">04 — DESIGN</div>
+          <div class="svc-icon-wrap">🎨</div>
+          <h3>UI/UX Design</h3>
+          <p>
+            Research-driven design systems, wireframes, and interactive
+            prototypes. Every interaction is intentional and delightful.
+          </p>
+          <a href="#" class="svc-arrow">Explore →</a>
+        </div>
+        <div class="svc-card">
+          <div class="svc-num">05 — DESIGN</div>
+          <div class="svc-icon-wrap">🏷️</div>
+          <h3>Brand Identity</h3>
+          <p>
+            Logos, color systems, typography and guidelines — brand identities
+            that are distinctive, memorable, and built to last.
+          </p>
+          <a href="#" class="svc-arrow">Explore →</a>
+        </div>
+        <div class="svc-card">
+          <div class="svc-num">06 — STRATEGY</div>
+          <div class="svc-icon-wrap">🚀</div>
+          <h3>Product Strategy</h3>
+          <p>
+            Market research, feature roadmaps and go-to-market planning. We help
+            you build the right thing before building it right.
+          </p>
+          <a href="#" class="svc-arrow">Explore →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ WHY US ══ -->
+    <section class="why">
+      <div class="why-inner">
+        <div class="why-grid">
+          <div>
+            <div class="s-label">Why CorePulse</div>
+            <h2 class="s-title">
+              A Studio with <span class="g">Real Pulse</span>
+            </h2>
+            <p class="s-sub">
+              We're not a bloated agency. We're a focused, senior team obsessed
+              with shipping products that actually work.
+            </p>
+            <div class="feat-list">
+              <div class="feat-item">
+                <div class="feat-num">01</div>
+                <div class="feat-body">
+                  <h4>Speed without shortcuts</h4>
+                  <p>
+                    2-week sprints, weekly demos. You see real, working product
+                    every step of the way.
+                  </p>
+                </div>
+              </div>
+              <div class="feat-item">
+                <div class="feat-num">02</div>
+                <div class="feat-body">
+                  <h4>Senior talent only</h4>
+                  <p>
+                    No junior handoffs. Your project is handled by experienced
+                    designers and engineers from day one.
+                  </p>
+                </div>
+              </div>
+              <div class="feat-item">
+                <div class="feat-num">03</div>
+                <div class="feat-body">
+                  <h4>Built to scale from day one</h4>
+                  <p>
+                    Clean architecture, documented code, and infrastructure
+                    designed to grow with your ambitions.
+                  </p>
+                </div>
+              </div>
+              <div class="feat-item">
+                <div class="feat-num">04</div>
+                <div class="feat-body">
+                  <h4>Zero failed launches</h4>
+                  <p>
+                    150+ projects shipped. Not one missed launch. We treat your
+                    deadline as a core product requirement.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="stats-card">
+              <div class="stats-grid">
+                <div class="stat-item">
+                  <div class="stat-val">150+</div>
+                  <div class="stat-lbl">Products shipped globally</div>
+                </div>
+                <div class="stat-item">
+                  <div class="stat-val">98%</div>
+                  <div class="stat-lbl">Client retention rate</div>
+                </div>
+                <div class="stats-divider"></div>
+                <div class="stat-item">
+                  <div class="stat-val">8wk</div>
+                  <div class="stat-lbl">Average MVP delivery</div>
+                </div>
+                <div class="stat-item">
+                  <div class="stat-val">0</div>
+                  <div class="stat-lbl">Failed launches ever</div>
+                </div>
+              </div>
+              <div class="pulse-visual">
+                <div class="pv-label">Client satisfaction scores</div>
+                <div class="pv-bar-wrap">
+                  <div class="pv-bar">
+                    <span class="pv-bar-lbl">Design</span>
+                    <div class="pv-bar-track">
+                      <div class="pv-bar-fill" style="width: 97%"></div>
+                    </div>
+                    <span class="pv-bar-pct">97%</span>
+                  </div>
+                  <div class="pv-bar">
+                    <span class="pv-bar-lbl">Speed</span>
+                    <div class="pv-bar-track">
+                      <div class="pv-bar-fill" style="width: 95%"></div>
+                    </div>
+                    <span class="pv-bar-pct">95%</span>
+                  </div>
+                  <div class="pv-bar">
+                    <span class="pv-bar-lbl">Communication</span>
+                    <div class="pv-bar-track">
+                      <div class="pv-bar-fill" style="width: 99%"></div>
+                    </div>
+                    <span class="pv-bar-pct">99%</span>
+                  </div>
+                  <div class="pv-bar">
+                    <span class="pv-bar-lbl">Quality</span>
+                    <div class="pv-bar-track">
+                      <div class="pv-bar-fill" style="width: 98%"></div>
+                    </div>
+                    <span class="pv-bar-pct">98%</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ PROCESS ══ -->
+    <section id="process" class="process">
+      <div class="process-head">
+        <div class="s-label">How We Work</div>
+        <h2 class="s-title">5 Steps. <span class="g">One Heartbeat.</span></h2>
+        <p class="s-sub">
+          A proven flow from raw idea to live product — transparent,
+          collaborative, and relentlessly focused on results.
+        </p>
+      </div>
+      <div class="steps-row">
+        <div class="steps-connector"></div>
+        <div class="step-item">
+          <div class="step-hex">
+            <div class="step-hex-border"></div>
+            <div class="step-hex-bg"></div>
+            <div class="step-n">01</div>
+            <div class="step-emoji">🔍</div>
+          </div>
+          <h4>Discover</h4>
+          <p>
+            Goals, users, market. We define what to build and why before drawing
+            a single frame.
+          </p>
+        </div>
+        <div class="step-item">
+          <div class="step-hex">
+            <div class="step-hex-border"></div>
+            <div class="step-hex-bg"></div>
+            <div class="step-n">02</div>
+            <div class="step-emoji">🗺️</div>
+          </div>
+          <h4>Strategise</h4>
+          <p>
+            Product roadmap, feature scope, tech decisions. A plan you sign off
+            on before we build.
+          </p>
+        </div>
+        <div class="step-item">
+          <div class="step-hex">
+            <div class="step-hex-border"></div>
+            <div class="step-hex-bg"></div>
+            <div class="step-n">03</div>
+            <div class="step-emoji">🎨</div>
+          </div>
+          <h4>Design</h4>
+          <p>
+            Full UI/UX — wireframes to pixel-perfect screens. You approve before
+            code is written.
+          </p>
+        </div>
+        <div class="step-item">
+          <div class="step-hex">
+            <div class="step-hex-border"></div>
+            <div class="step-hex-bg"></div>
+            <div class="step-n">04</div>
+            <div class="step-emoji">⚙️</div>
+          </div>
+          <h4>Build</h4>
+          <p>
+            Agile 2-week sprints. Weekly demos. Clean, tested, documented code
+            throughout.
+          </p>
+        </div>
+        <div class="step-item">
+          <div class="step-hex">
+            <div class="step-hex-border"></div>
+            <div class="step-hex-bg"></div>
+            <div class="step-n">05</div>
+            <div class="step-emoji">🚀</div>
+          </div>
+          <h4>Launch & Grow</h4>
+          <p>
+            QA, deployment, monitoring. We stay with you post-launch and help
+            you scale.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ TECH STACK ══ -->
+    <section class="stack">
+      <div class="stack-inner">
+        <div class="stack-head">
+          <div class="s-label">Our Tech Stack</div>
+          <h2 class="s-title">
+            Built with the <span class="g">Best Tools</span>
+          </h2>
+          <p class="s-sub">
+            Modern, proven, scalable. No legacy frameworks. No technical debt
+            surprises.
+          </p>
+        </div>
+        <div class="stack-grid">
+          <div class="stack-tile">
+            <div class="st-icon">⚛️</div>
+            <div class="st-name">React</div>
+          </div>
+          <div class="stack-tile">
+            <div class="st-icon">▲</div>
+            <div class="st-name">Next.js</div>
+          </div>
+          <div class="stack-tile">
+            <div class="st-icon">🟦</div>
+            <div class="st-name">TypeScript</div>
+          </div>
+          <div class="stack-tile">
+            <div class="st-icon">🟢</div>
+            <div class="st-name">Node.js</div>
+          </div>
+          <div class="stack-tile">
+            <div class="st-icon">🐘</div>
+            <div class="st-name">PostgreSQL</div>
+          </div>
+          <div class="stack-tile">
+            <div class="st-icon">🔥</div>
+            <div class="st-name">Firebase</div>
+          </div>
+          <div class="stack-tile">
+            <div class="st-icon">📱</div>
+            <div class="st-name">React Native</div>
+          </div>
+          <div class="stack-tile">
+            <div class="st-icon">🐍</div>
+            <div class="st-name">Python</div>
+          </div>
+          <div class="stack-tile">
+            <div class="st-icon">☁️</div>
+            <div class="st-name">AWS</div>
+          </div>
+          <div class="stack-tile">
+            <div class="st-icon">🐳</div>
+            <div class="st-name">Docker</div>
+          </div>
+          <div class="stack-tile">
+            <div class="st-icon">🎨</div>
+            <div class="st-name">Figma</div>
+          </div>
+          <div class="stack-tile">
+            <div class="st-icon">💳</div>
+            <div class="st-name">Stripe</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ PORTFOLIO ══ -->
+    <section id="work" class="portfolio">
+      <div class="port-head">
+        <div class="s-label">Our Work</div>
+        <h2 class="s-title">
+          Products We've <span class="g">Brought to Life</span>
+        </h2>
+        <p class="s-sub">
+          From day-one ideas to funded companies — here's what the pulse looks
+          like.
+        </p>
+      </div>
+      <div class="port-grid">
+        <div class="port-card big">
+          <div class="port-thumb pt1">🔥</div>
+          <div class="port-info">
+            <h3>IgniteSaaS — Analytics Platform</h3>
+            <p>Real-time business intelligence for e-commerce brands</p>
+            <div class="port-tags">
+              <span class="ptag">SaaS</span><span class="ptag">React</span
+              ><span class="ptag">Node.js</span
+              ><span class="ptag">Dashboard</span>
+            </div>
+          </div>
+        </div>
+        <div class="port-card">
+          <div class="port-thumb pt2">🌿</div>
+          <div class="port-info">
+            <h3>GreenPath — Mobile App</h3>
+            <p>Sustainability tracker for iOS & Android</p>
+            <div class="port-tags">
+              <span class="ptag">Mobile</span
+              ><span class="ptag">React Native</span>
+            </div>
+          </div>
+        </div>
+        <div class="port-card">
+          <div class="port-thumb pt3">🔷</div>
+          <div class="port-info">
+            <h3>Vaultify — Fintech SaaS</h3>
+            <p>Personal finance & investment management</p>
+            <div class="port-tags">
+              <span class="ptag">SaaS</span><span class="ptag">FinTech</span>
+            </div>
+          </div>
+        </div>
+        <div class="port-card">
+          <div class="port-thumb pt4">💎</div>
+          <div class="port-info">
+            <h3>Lumé — Luxury E-Commerce</h3>
+            <p>Beauty brand website & online store</p>
+            <div class="port-tags">
+              <span class="ptag">Website</span><span class="ptag">Next.js</span>
+            </div>
+          </div>
+        </div>
+        <div class="port-card">
+          <div class="port-thumb pt5">🏥</div>
+          <div class="port-info">
+            <h3>MediLink — Health App</h3>
+            <p>Doctor scheduling & telehealth platform</p>
+            <div class="port-tags">
+              <span class="ptag">Mobile</span
+              ><span class="ptag">HealthTech</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ PRICING ══ -->
+    <section id="pricing" class="pricing">
+      <div class="pricing-inner">
+        <div class="pricing-head">
+          <div class="s-label">Transparent Pricing</div>
+          <h2 class="s-title">
+            Honest Packages. <span class="g">Real Value.</span>
+          </h2>
+          <p class="s-sub">
+            No hidden fees. No scope surprises. Pick the tier that matches your
+            stage and ambitions.
+          </p>
+        </div>
+        <div class="pricing-grid">
+          <div class="price-card">
+            <div class="price-tier">Tier 01</div>
+            <div class="price-name">Starter</div>
+            <div class="price-desc">
+              Validate your idea with a polished, production-ready MVP.
+            </div>
+            <div class="price-amt"><sub>$</sub>4,999</div>
+            <div class="price-period">one-time project fee</div>
+            <div class="divider"></div>
+            <ul class="price-feats">
+              <li>Landing page or simple web app</li>
+              <li>UI/UX design included</li>
+              <li>Mobile-responsive build</li>
+              <li>2 rounds of revisions</li>
+              <li>4-week delivery</li>
+              <li>30-day post-launch support</li>
+            </ul>
+            <button class="pbtn pbtn-outline">Get Started</button>
+          </div>
+          <div class="price-card hot">
+            <div class="hot-badge">Most Popular</div>
+            <div class="price-tier">Tier 02</div>
+            <div class="price-name">Growth</div>
+            <div class="price-desc">
+              Build the full product and go to market with confidence.
+            </div>
+            <div class="price-amt"><sub>$</sub>14,999</div>
+            <div class="price-period">one-time project fee</div>
+            <div class="divider"></div>
+            <ul class="price-feats">
+              <li>Full SaaS or mobile app</li>
+              <li>Complete design system</li>
+              <li>Auth, billing & dashboard</li>
+              <li>Backend API development</li>
+              <li>8-week delivery</li>
+              <li>90-day post-launch support</li>
+            </ul>
+            <button class="pbtn pbtn-fill">Get Started →</button>
+          </div>
+          <div class="price-card">
+            <div class="price-tier">Tier 03</div>
+            <div class="price-name">Scale</div>
+            <div class="price-desc">
+              Dedicated team, unlimited scope, ongoing partnership.
+            </div>
+            <div class="price-amt">Custom</div>
+            <div class="price-period">monthly retainer</div>
+            <div class="divider"></div>
+            <ul class="price-feats">
+              <li>Dedicated dev + design team</li>
+              <li>Unlimited features & revisions</li>
+              <li>Custom integrations & APIs</li>
+              <li>Product strategy & roadmap</li>
+              <li>Priority 24/7 support</li>
+              <li>Ongoing maintenance</li>
+            </ul>
+            <button class="pbtn pbtn-outline">Book a Call</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ TESTIMONIALS ══ -->
+    <section class="testi">
+      <div class="testi-head">
+        <div class="s-label">Client Love</div>
+        <h2 class="s-title">
+          Founders Who <span class="g">Feel the Pulse</span>
+        </h2>
+        <p class="s-sub">
+          Real words from real founders. No fluff, no cherry-picking.
+        </p>
+      </div>
+      <div class="testi-grid">
+        <div class="t-card">
+          <div class="t-stars">★★★★★</div>
+          <p class="t-quote">
+            "CorePulse turned our rough idea into a polished SaaS in 8 weeks.
+            The team is sharp, fast, and genuinely cares about our product."
+          </p>
+          <div class="t-author">
+            <div class="t-av av1">A</div>
+            <div>
+              <div class="t-name">Aisha Rahman</div>
+              <div class="t-role">CEO, DataVault AI</div>
+            </div>
+          </div>
+        </div>
+        <div class="t-card">
+          <div class="t-stars">★★★★★</div>
+          <p class="t-quote">
+            "Our app hit 10k users in the first month. The UX was so intuitive
+            users didn't even need a tutorial. That's the CorePulse difference."
+          </p>
+          <div class="t-author">
+            <div class="t-av av2">M</div>
+            <div>
+              <div class="t-name">Marcus Chen</div>
+              <div class="t-role">Founder, GreenPath</div>
+            </div>
+          </div>
+        </div>
+        <div class="t-card">
+          <div class="t-stars">★★★★★</div>
+          <p class="t-quote">
+            "The brand identity is something we are incredibly proud of. It
+            perfectly captures our vision and converts visitors into buyers."
+          </p>
+          <div class="t-author">
+            <div class="t-av av3">S</div>
+            <div>
+              <div class="t-name">Sofia Ortega</div>
+              <div class="t-role">Co-Founder, Lumé</div>
+            </div>
+          </div>
+        </div>
+        <div class="t-card">
+          <div class="t-stars">★★★★★</div>
+          <p class="t-quote">
+            "We'd been burned by agencies before. CorePulse was completely
+            different — transparent, on-time, and the code quality was
+            exceptional."
+          </p>
+          <div class="t-author">
+            <div class="t-av av4">R</div>
+            <div>
+              <div class="t-name">Ravi Patel</div>
+              <div class="t-role">CTO, Vaultify</div>
+            </div>
+          </div>
+        </div>
+        <div class="t-card">
+          <div class="t-stars">★★★★★</div>
+          <p class="t-quote">
+            "From discovery call to final delivery, every step was professional.
+            They just get it. Highest recommendation I can possibly give."
+          </p>
+          <div class="t-author">
+            <div class="t-av av5">J</div>
+            <div>
+              <div class="t-name">Jenna Williams</div>
+              <div class="t-role">Founder, MediLink</div>
+            </div>
+          </div>
+        </div>
+        <div class="t-card">
+          <div class="t-stars">★★★★★</div>
+          <p class="t-quote">
+            "Our website converted 3x better in the very first week. The
+            attention to detail in every interaction is unlike anything I've
+            seen."
+          </p>
+          <div class="t-author">
+            <div class="t-av av6">D</div>
+            <div>
+              <div class="t-name">Daniel Okafor</div>
+              <div class="t-role">CMO, IgniteSaaS</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ BRAND IDENTITY ══ -->
+    <section class="brand">
+      <div class="brand-inner">
+        <div class="brand-head">
+          <div class="s-label">Brand Identity</div>
+          <h2 class="s-title">
+            The CorePulse <span class="g">Brand System</span>
+          </h2>
+          <p class="s-sub">
+            Warm. Bold. Energetic. A visual identity built to be felt before
+            it's understood.
+          </p>
+        </div>
+        <div class="brand-grid">
+          <!-- COLOR PALETTE -->
+          <div class="brand-card">
+            <div class="bcard-title">Color Palette</div>
+            <div class="pal-grid">
+              <div class="pal-swatch">
+                <div class="pal-color" style="background: #ff5c2b"></div>
+                <div class="pal-hex">#FF5C2B</div>
+                <div class="pal-name">Pulse</div>
+              </div>
+              <div class="pal-swatch">
+                <div class="pal-color" style="background: #ff8c42"></div>
+                <div class="pal-hex">#FF8C42</div>
+                <div class="pal-name">Fire</div>
+              </div>
+              <div class="pal-swatch">
+                <div class="pal-color" style="background: #ffc94a"></div>
+                <div class="pal-hex">#FFC94A</div>
+                <div class="pal-name">Gold</div>
+              </div>
+              <div class="pal-swatch">
+                <div
+                  class="pal-color"
+                  style="background: #0f0c0a; border: 1px solid #3d3830"
+                ></div>
+                <div class="pal-hex">#0F0C0A</div>
+                <div class="pal-name">Core Dark</div>
+              </div>
+              <div class="pal-swatch">
+                <div
+                  class="pal-color"
+                  style="background: #f5f0eb; border: 1px solid #3d3830"
+                ></div>
+                <div class="pal-hex">#F5F0EB</div>
+                <div class="pal-name">Cream</div>
+              </div>
+            </div>
+            <div
+              style="
+                margin-top: 24px;
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+              "
+            >
+              <div
+                style="
+                  display: flex;
+                  gap: 10px;
+                  align-items: center;
+                  font-size: 13px;
+                "
+              >
+                <span style="color: #ff5c2b; font-size: 18px">●</span
+                ><span style="color: var(--warm)"
+                  >Pulse Orange — Primary Brand</span
+                >
+              </div>
+              <div
+                style="
+                  display: flex;
+                  gap: 10px;
+                  align-items: center;
+                  font-size: 13px;
+                "
+              >
+                <span style="color: #ff8c42; font-size: 18px">●</span
+                ><span style="color: var(--warm)">Fire — Secondary Accent</span>
+              </div>
+              <div
+                style="
+                  display: flex;
+                  gap: 10px;
+                  align-items: center;
+                  font-size: 13px;
+                "
+              >
+                <span style="color: #ffc94a; font-size: 18px">●</span
+                ><span style="color: var(--warm)">Gold — Highlight & CTA</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- TYPOGRAPHY -->
+          <div class="brand-card">
+            <div class="bcard-title">Typography</div>
+            <div class="type-display">Core<br />Pulse</div>
+            <div class="type-meta">Barlow Condensed 900 — Display</div>
+            <div
+              style="
+                margin-top: 20px;
+                padding-top: 20px;
+                border-top: 1px solid var(--faint);
+              "
+            >
+              <p class="type-body-sample">
+                We design and build digital products that drive growth — fast,
+                focused, and built to last.
+              </p>
+              <div class="type-meta" style="margin-top: 10px">
+                Barlow 300 — Body & UI Text
+              </div>
+            </div>
+            <div
+              style="
+                margin-top: 20px;
+                padding-top: 20px;
+                border-top: 1px solid var(--faint);
+              "
+            >
+              <p
+                style="
+                  font-family: &quot;Barlow Condensed&quot;, sans-serif;
+                  font-weight: 800;
+                  font-size: 18px;
+                  text-transform: uppercase;
+                  letter-spacing: 3px;
+                  color: var(--pulse);
+                "
+              >
+                Studio
+              </p>
+              <div class="type-meta" style="margin-top: 6px">
+                Barlow Condensed 800 — Labels & Nav
+              </div>
+            </div>
+          </div>
+
+          <!-- LOGO VARIANTS -->
+          <div class="brand-card">
+            <div class="bcard-title">Logo Variants</div>
+            <div class="lv-stack">
+              <!-- Dark -->
+              <div class="lv-row lv-dark">
+                <svg width="32" height="37" viewBox="0 0 48 56" fill="none">
+                  <defs>
+                    <linearGradient id="lv1g" x1="0" y1="0" x2="1" y2="1">
+                      <stop stop-color="#FF5C2B" />
+                      <stop offset="1" stop-color="#FFC94A" />
+                    </linearGradient>
+                    <filter id="lv1f">
+                      <feGaussianBlur stdDeviation="1" result="b" />
+                      <feMerge>
+                        <feMergeNode in="b" />
+                        <feMergeNode in="SourceGraphic" />
+                      </feMerge>
+                    </filter>
+                  </defs>
+                  <path
+                    d="M24 2 L46 14 L46 42 L24 54 L2 42 L2 14 Z"
+                    fill="#1C1815"
+                    stroke="url(#lv1g)"
+                    stroke-width="1.5"
+                    stroke-opacity=".5"
+                  />
+                  <line
+                    x1="4"
+                    y1="28"
+                    x2="12"
+                    y2="28"
+                    stroke="url(#lv1g)"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                  />
+                  <polyline
+                    points="12,28 16,28 19,18 22,38 25,28 28,28"
+                    stroke="url(#lv1g)"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    fill="none"
+                  />
+                  <polyline
+                    points="28,28 31,28 33,22 35,34 37,28 41,28"
+                    stroke="url(#lv1g)"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    fill="none"
+                    opacity=".7"
+                  />
+                  <line
+                    x1="41"
+                    y1="28"
+                    x2="44"
+                    y2="28"
+                    stroke="url(#lv1g)"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                    opacity=".45"
+                  />
+                  <circle cx="24" cy="28" r="3" fill="#FFC94A" />
+                </svg>
+                <div class="lv-wm lv-dark">
+                  <span class="lv-wm-top">CorePulse</span
+                  ><span class="lv-wm-bot">Studio</span>
+                </div>
+              </div>
+              <!-- Light -->
+              <div class="lv-row lv-light">
+                <svg width="32" height="37" viewBox="0 0 48 56" fill="none">
+                  <defs>
+                    <linearGradient id="lv2g" x1="0" y1="0" x2="1" y2="1">
+                      <stop stop-color="#CC3A16" />
+                      <stop offset="1" stop-color="#E6A030" />
+                    </linearGradient>
+                  </defs>
+                  <path
+                    d="M24 2 L46 14 L46 42 L24 54 L2 42 L2 14 Z"
+                    fill="#E8E0D8"
+                    stroke="url(#lv2g)"
+                    stroke-width="1.5"
+                    stroke-opacity=".6"
+                  />
+                  <line
+                    x1="4"
+                    y1="28"
+                    x2="12"
+                    y2="28"
+                    stroke="url(#lv2g)"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                  />
+                  <polyline
+                    points="12,28 16,28 19,18 22,38 25,28 28,28"
+                    stroke="url(#lv2g)"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    fill="none"
+                  />
+                  <polyline
+                    points="28,28 31,28 33,22 35,34 37,28 41,28"
+                    stroke="url(#lv2g)"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    fill="none"
+                    opacity=".7"
+                  />
+                  <line
+                    x1="41"
+                    y1="28"
+                    x2="44"
+                    y2="28"
+                    stroke="url(#lv2g)"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                    opacity=".45"
+                  />
+                  <circle cx="24" cy="28" r="3" fill="#E6A030" />
+                </svg>
+                <div class="lv-wm lv-light">
+                  <span class="lv-wm-top">CorePulse</span
+                  ><span class="lv-wm-bot">Studio</span>
+                </div>
+              </div>
+              <!-- Gradient -->
+              <div class="lv-row lv-pulse">
+                <svg width="32" height="37" viewBox="0 0 48 56" fill="none">
+                  <path
+                    d="M24 2 L46 14 L46 42 L24 54 L2 42 L2 14 Z"
+                    fill="rgba(0,0,0,0.15)"
+                    stroke="rgba(15,12,10,0.3)"
+                    stroke-width="1.5"
+                  />
+                  <line
+                    x1="4"
+                    y1="28"
+                    x2="12"
+                    y2="28"
+                    stroke="#0F0C0A"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                  />
+                  <polyline
+                    points="12,28 16,28 19,18 22,38 25,28 28,28"
+                    stroke="#0F0C0A"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    fill="none"
+                  />
+                  <polyline
+                    points="28,28 31,28 33,22 35,34 37,28 41,28"
+                    stroke="#0F0C0A"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    fill="none"
+                    opacity=".6"
+                  />
+                  <line
+                    x1="41"
+                    y1="28"
+                    x2="44"
+                    y2="28"
+                    stroke="#0F0C0A"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                    opacity=".35"
+                  />
+                  <circle cx="24" cy="28" r="3" fill="rgba(15,12,10,0.6)" />
+                </svg>
+                <div class="lv-wm lv-pulse">
+                  <span class="lv-wm-top">CorePulse</span
+                  ><span class="lv-wm-bot">Studio</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ FAQ ══ -->
+    <section class="faq">
+      <div class="faq-head">
+        <div class="s-label">FAQ</div>
+        <h2 class="s-title">Got <span class="g">Questions?</span></h2>
+        <p class="s-sub">
+          Everything you want to know before we get to work together.
+        </p>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item open">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            <span>How long does a typical project take?</span>
+            <div class="faq-icon">▼</div>
+          </div>
+          <div class="faq-body" style="max-height: 200px">
+            <div class="faq-body-inner">
+              It depends on scope. A landing page takes 2–3 weeks. A full SaaS
+              MVP typically takes 6–10 weeks. A complex mobile app with a
+              backend can take 10–14 weeks. We always give you a realistic,
+              honest timeline before any work begins.
+            </div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            <span>Do you work with early-stage startups?</span>
+            <div class="faq-icon">▼</div>
+          </div>
+          <div class="faq-body">
+            <div class="faq-body-inner">
+              Absolutely. Many of our best projects started with just an idea.
+              We help you validate, prioritise, and build only what matters for
+              your first users. We've taken founders from a napkin sketch to a
+              funded product.
+            </div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            <span>Will I own the source code and designs?</span>
+            <div class="faq-icon">▼</div>
+          </div>
+          <div class="faq-body">
+            <div class="faq-body-inner">
+              Yes — 100%. Once the project is paid in full, all source code,
+              design files, and assets belong entirely to you. We hand over
+              everything via a private GitHub repo and Figma workspace.
+            </div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            <span>What happens after launch?</span>
+            <div class="faq-icon">▼</div>
+          </div>
+          <div class="faq-body">
+            <div class="faq-body-inner">
+              All packages include a post-launch support period (30–90 days).
+              After that, many clients move to a monthly retainer for ongoing
+              development, new features, and maintenance. We never disappear
+              after delivery.
+            </div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            <span>Can you work with our existing codebase?</span>
+            <div class="faq-icon">▼</div>
+          </div>
+          <div class="faq-body">
+            <div class="faq-body-inner">
+              Yes. We frequently join existing projects to add features, fix
+              technical debt, or revamp the UI. We start with a thorough code
+              audit and give you an honest, detailed assessment before
+              committing to anything.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ CTA ══ -->
+    <section class="cta-section">
+      <div class="cta-inner">
+        <div class="s-label">Ready to Build?</div>
+        <h2 class="s-title">
+          Let's Give Your<br /><span class="g">Product a Pulse.</span>
+        </h2>
+        <p class="s-sub">
+          Tell us your idea. We'll turn it into something the world needs — on
+          time, on budget, built to beat.
+        </p>
+        <div class="cta-btns">
+          <button class="btn-prime">Book a Free Discovery Call →</button>
+          <button class="btn-ghost">hello@corepulsestudio.io</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ FOOTER ══ -->
+    <footer>
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="#" class="logo">
+            <svg width="34" height="40" viewBox="0 0 48 56" fill="none">
+              <defs>
+                <linearGradient id="fg1" x1="0" y1="0" x2="1" y2="1">
+                  <stop stop-color="#FF5C2B" />
+                  <stop offset="1" stop-color="#FFC94A" />
+                </linearGradient>
+                <filter id="fgf">
+                  <feGaussianBlur stdDeviation="1" result="b" />
+                  <feMerge>
+                    <feMergeNode in="b" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+              </defs>
+              <path
+                d="M24 2 L46 14 L46 42 L24 54 L2 42 L2 14 Z"
+                fill="#1C1815"
+                stroke="url(#fg1)"
+                stroke-width="1.5"
+                stroke-opacity=".5"
+              />
+              <line
+                x1="4"
+                y1="28"
+                x2="12"
+                y2="28"
+                stroke="url(#fg1)"
+                stroke-width="2.5"
+                stroke-linecap="round"
+                filter="url(#fgf)"
+              />
+              <polyline
+                points="12,28 16,28 19,18 22,38 25,28 28,28"
+                stroke="url(#fg1)"
+                stroke-width="2.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                fill="none"
+                filter="url(#fgf)"
+              />
+              <polyline
+                points="28,28 31,28 33,22 35,34 37,28 41,28"
+                stroke="url(#fg1)"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                fill="none"
+                filter="url(#fgf)"
+                opacity=".7"
+              />
+              <line
+                x1="41"
+                y1="28"
+                x2="44"
+                y2="28"
+                stroke="url(#fg1)"
+                stroke-width="2.5"
+                stroke-linecap="round"
+                filter="url(#fgf)"
+                opacity=".45"
+              />
+              <circle cx="24" cy="28" r="3" fill="#FFC94A" filter="url(#fgf)" />
+            </svg>
+            <div class="logo-wm">
+              <span class="top">CorePulse</span><span class="bot">Studio</span>
+            </div>
+          </a>
+          <p>
+            The studio at the core of your product. SaaS, websites & mobile apps
+            for startups that refuse to be ordinary.
+          </p>
+          <div class="social-row">
+            <a class="soc-ico" href="#">𝕏</a>
+            <a class="soc-ico" href="#">in</a>
+            <a class="soc-ico" href="#">▶</a>
+            <a class="soc-ico" href="#">⬡</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h5>Services</h5>
+          <ul>
+            <li><a href="#">SaaS Development</a></li>
+            <li><a href="#">Website Design</a></li>
+            <li><a href="#">Mobile Apps</a></li>
+            <li><a href="#">UI/UX Design</a></li>
+            <li><a href="#">Brand Identity</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Company</h5>
+          <ul>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Our Work</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Press Kit</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Contact</h5>
+          <ul>
+            <li><a href="#">hello@corepulsestudio.io</a></li>
+            <li><a href="#">Book a Free Call</a></li>
+            <li><a href="#">LinkedIn</a></li>
+            <li><a href="#">Twitter / X</a></li>
+            <li><a href="#">WhatsApp</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 CorePulse Studio. All rights reserved.</p>
+        <div class="footer-avail">
+          <div class="avail-dot"></div>
+          Currently accepting new projects
+        </div>
+      </div>
+    </footer>
+
