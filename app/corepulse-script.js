@@ -1,4 +1,4 @@
-      function toggleFaq(btn) {
+      window.toggleFaq = function toggleFaq(btn) {
         const item = btn.parentElement;
         const body = item.querySelector(".faq-body");
         const isOpen = item.classList.contains("open");
