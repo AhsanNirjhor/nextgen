@@ -419,17 +419,19 @@ h1 {
   gap: 18px;
   padding: 0 42px;
   font-family: "Barlow Condensed", sans-serif;
-  font-weight: 700;
+  font-weight: 800;
   font-size: 16px;
   letter-spacing: 4px;
   text-transform: uppercase;
-  color: rgba(122, 111, 101, 0.6);
+  color: rgba(246, 241, 235, 0.82);
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.68), 0 0 10px rgba(255, 92, 43, 0.14);
   white-space: nowrap;
 }
 
 .ticker-sep {
-  color: var(--pulse);
+  color: #ff6c3d;
   font-size: 12px;
+  text-shadow: 0 0 10px rgba(255, 92, 43, 0.45);
 }
 
 @keyframes ticker-move {
