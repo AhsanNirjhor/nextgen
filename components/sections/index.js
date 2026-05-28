@@ -1,0 +1,10 @@
+export { BackgroundDecor } from "./background-decor";
+export { CtaSection } from "./cta-section";
+export { FaqSection } from "./faq-section";
+export { HeroSection } from "./hero-section";
+export { PricingSection } from "./pricing-section";
+export { ProcessSection } from "./process-section";
+export { ServicesSection } from "./services-section";
+export { SiteFooter } from "./site-footer";
+export { SiteNavbar } from "./site-navbar";
+export { WorkSection } from "./work-section";
