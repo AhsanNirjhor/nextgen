@@ -8,6 +8,7 @@ import {
   ServicesSection,
   SiteFooter,
   SiteNavbar,
+  TickerStrip,
   WorkSection,
 } from "../components/sections";
 
@@ -18,6 +19,7 @@ export default function Page() {
       <SiteNavbar />
       <main>
         <HeroSection />
+        <TickerStrip />
         <ServicesSection />
         <ProcessSection />
         <WorkSection />

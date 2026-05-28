@@ -14,6 +14,15 @@ export const STATS = [
   { value: "40+", label: "Founders helped" },
 ];
 
+export const TICKER_ITEMS = [
+  "iOS & Android",
+  "SaaS Development",
+  "Web Design",
+  "Mobile Apps",
+  "UI/UX Design",
+  "Brand Identity",
+];
+
 export const SERVICES = [
   {
     title: "SaaS Product Engineering",

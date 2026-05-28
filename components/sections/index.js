@@ -7,4 +7,5 @@ export { ProcessSection } from "./process-section";
 export { ServicesSection } from "./services-section";
 export { SiteFooter } from "./site-footer";
 export { SiteNavbar } from "./site-navbar";
+export { TickerStrip } from "./ticker-strip";
 export { WorkSection } from "./work-section";

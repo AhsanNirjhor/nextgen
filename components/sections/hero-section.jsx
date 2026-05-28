@@ -26,8 +26,31 @@ export function HeroSection() {
         </div>
 
         <div className="hero-panel">
-          <p className="panel-title">Live Product Pulse</p>
-          <div className="pulse-line" aria-hidden="true" />
+          <div className="pulse-monitor">
+            <p className="pm-label">Live Product Pulse</p>
+            <svg className="pulse-svg" viewBox="0 0 340 60" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="heroPulseGradient" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stopColor="#FF5C2B" />
+                  <stop offset="50%" stopColor="#FF8C42" />
+                  <stop offset="100%" stopColor="#FFC94A" />
+                </linearGradient>
+              </defs>
+              <line x1="0" y1="30" x2="340" y2="30" className="pulse-base" />
+              <path
+                className="pulse-path"
+                d="M0,30 L40,30 L55,30 L65,8 L75,52 L85,30 L100,30 L112,30 L120,18 L128,42 L136,30 L160,30 L180,30 L200,30 L215,30 L225,10 L235,50 L245,30 L260,30 L275,30 L285,20 L293,40 L300,30 L340,30"
+              />
+              <circle cx="300" cy="30" r="5" className="pulse-dot">
+                <animate
+                  attributeName="opacity"
+                  values=".6;1;.6"
+                  dur="1.5s"
+                  repeatCount="indefinite"
+                />
+              </circle>
+            </svg>
+          </div>
           <div className="stats-grid">
             {STATS.map((item) => (
               <div key={item.label} className="stat-card">
