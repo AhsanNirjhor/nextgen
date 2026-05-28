@@ -1,7 +1,14 @@
-export function LogoMark() {
+import Image from "next/image";
+import { cn } from "../../lib/cn";
+
+export function LogoMark({ className }) {
   return (
-    <div className="logo-mark" aria-hidden="true">
-      <span className="logo-mark-core">CP</span>
-    </div>
+    <Image
+      src="/corepulse-studio-logo.svg"
+      alt="CorePulse Studio logo"
+      width={520}
+      height={160}
+      className={cn("logo-mark", className)}
+    />
   );
 }

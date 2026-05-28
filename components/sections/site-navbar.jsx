@@ -9,10 +9,6 @@ export function SiteNavbar() {
       <Container as="nav" className="site-nav">
         <a href="#top" className="brand-link" aria-label="CorePulse Studio Home">
           <LogoMark />
-          <span className="brand-text">
-            <strong>CorePulse</strong>
-            <small>Studio</small>
-          </span>
         </a>
 
         <ul className="site-nav-links">

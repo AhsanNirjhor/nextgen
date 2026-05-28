@@ -113,46 +113,14 @@ section[id] {
 .brand-link {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 0;
   text-decoration: none;
 }
 
 .logo-mark {
-  width: 42px;
-  height: 42px;
-  border-radius: 12px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: linear-gradient(135deg, rgba(255, 92, 43, 0.2), rgba(255, 201, 74, 0.2));
-  border: 1px solid rgba(255, 92, 43, 0.35);
-}
-
-.logo-mark-core {
-  font-family: "Barlow Condensed", sans-serif;
-  letter-spacing: 1px;
-  font-weight: 900;
-  font-size: 18px;
-  color: var(--text);
-}
-
-.brand-text {
-  display: flex;
-  flex-direction: column;
-  line-height: 1;
-}
-
-.brand-text strong {
-  font-family: "Barlow Condensed", sans-serif;
-  font-size: 24px;
-  letter-spacing: 0.3px;
-}
-
-.brand-text small {
-  text-transform: uppercase;
-  letter-spacing: 3px;
-  font-size: 10px;
-  color: var(--subtle);
+  display: block;
+  width: 200px;
+  height: auto;
 }
 
 .site-nav-links {
@@ -666,6 +634,10 @@ h1 {
   background: rgba(15, 12, 10, 0.94);
 }
 
+.site-footer .logo-mark {
+  width: 220px;
+}
+
 .footer-grid {
   display: grid;
   gap: 28px;
@@ -738,6 +710,14 @@ h1 {
 
   .site-nav {
     min-height: 66px;
+  }
+
+  .logo-mark {
+    width: 168px;
+  }
+
+  .site-footer .logo-mark {
+    width: 188px;
   }
 
   .site-nav-actions .btn-ghost {

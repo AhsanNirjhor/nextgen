@@ -48,10 +48,6 @@ export function SiteFooter() {
         <div>
           <a href="#top" className="brand-link" aria-label="Back to top">
             <LogoMark />
-            <span className="brand-text">
-              <strong>CorePulse</strong>
-              <small>Studio</small>
-            </span>
           </a>
           <p className="footer-copy">
             Product design and engineering partner for founders who need speed, quality,
